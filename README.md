@@ -99,6 +99,17 @@ Dockerfile           Full-stack production image (builds SPA + runs API)
 docker-compose.yml   Local/VM production run with persistent SQLite volume
 ```
 
+## Governance / حوكمة المشروع
+This project is governed by the repository constitution. Read before making changes:
+- [MASTER_PROJECT_DIRECTIVE.md](MASTER_PROJECT_DIRECTIVE.md)
+- [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md)
+- [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- [PROJECT_CHANGELOG.md](PROJECT_CHANGELOG.md)
+- [ARCHITECTURE.md](ARCHITECTURE.md)
+- [SECURITY.md](SECURITY.md)
+- [TESTING.md](TESTING.md)
+- [DEPLOYMENT.md](DEPLOYMENT.md)
+
 ## Notes before going live
 
 - Use HTTPS (required for secure cookies in production).
