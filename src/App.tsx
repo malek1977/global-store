@@ -1,8 +1,8 @@
-/* =====================================================================
- *  GLOBAL STORE — App shell, routing, guards
+﻿/* =====================================================================
+ *  GLOBAL STORE â€” App shell, routing, guards
  * ===================================================================== */
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { I18nProvider, useI18n } from './i18n';
 import { ThemeProvider, DbProvider, AuthProvider, useAuth, useReady, useCart, CartProvider } from './app/state';
 import { Loading, Logo, ToastProvider } from './ui/primitives';
@@ -50,14 +50,14 @@ function Boot() {
           <div className="h-1 w-40 overflow-hidden rounded-full bg-ink-200 dark:bg-white/10">
             <div className="h-full w-1/3 animate-[shimmer_1.2s_infinite] rounded-full bg-brand-500" />
           </div>
-          <p className="text-sm font-medium text-ink-500">جارٍ تجهيز قاعدة بيانات جلوبال ستور…</p>
+          <p className="text-sm font-medium text-ink-500">ط¬ط§ط±ظچ طھط¬ظ‡ظٹط² ظ‚ط§ط¹ط¯ط© ط¨ظٹط§ظ†ط§طھ ط¬ظ„ظˆط¨ط§ظ„ ط³طھظˆط±â€¦</p>
         </div>
       </div>
     );
   }
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         {/* ------------------------------------------------ public site */}
         <Route element={<StoreLayout />}>
@@ -96,7 +96,7 @@ function Boot() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
@@ -123,3 +123,4 @@ export default function App() {
 
 export { useAuth, useCart };
 export { RequireAuth };
+
