@@ -115,7 +115,7 @@ const dict = {
   'checkout.address': ['العنوان', 'Address'],
   'checkout.payment': ['طريقة الدفع', 'Payment method'],
   'checkout.nameReq': ['الاسم مطلوب', 'Name is required'],
-  'checkout.phoneReq': ['رقم جوال صحيح مطلوب (يبدأ بـ 05)', 'A valid mobile is required (starts with 05)'],
+  'checkout.phoneReq': ['رقم جوال يمني صحيح مطلوب (مثال: 77XXXXXXX)', 'A valid Yemeni mobile is required (e.g. 77XXXXXXX)'],
   'checkout.emailReq': ['بريد إلكتروني غير صحيح', 'Invalid email address'],
   'checkout.place': ['تأكيد الطلب', 'Place order'],
   'checkout.success': ['تم استلام طلبك بنجاح', 'Your order has been received'],

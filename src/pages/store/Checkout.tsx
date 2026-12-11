@@ -43,7 +43,7 @@ export default function Checkout() {
   const validate = () => {
     const e: Record<string, string> = {};
     if (!form.name.trim() || form.name.trim().length < 3) e.name = t('checkout.nameReq');
-    if (!/^05\d{8}$/.test(form.phone.replace(/[\s-]/g, ''))) e.phone = t('checkout.phoneReq');
+    if (!/^((\+?967)?7[01378]\d{7}|05\d{8})$/.test(form.phone.replace(/[\s-]/g, ''))) e.phone = t('checkout.phoneReq');
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email)) e.email = t('checkout.emailReq');
     if (!form.city) e.city = t('checkout.city');
     setErrors(e);
@@ -94,7 +94,7 @@ export default function Checkout() {
                 <Input value={form.name} onChange={(e) => set('name', e.target.value)} placeholder={lang === 'ar' ? 'محمد عبدالله' : 'John Smith'} />
               </Field>
               <Field label={t('checkout.phone')} required error={errors.phone}>
-                <Input value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="0551234567" dir="ltr" inputMode="tel" />
+                <Input value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="77XXXXXXX" dir="ltr" inputMode="tel" />
               </Field>
               <Field label={t('checkout.email')} error={errors.email}>
                 <Input value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="name@example.com" dir="ltr" type="email" />

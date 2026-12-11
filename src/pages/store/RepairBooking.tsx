@@ -33,7 +33,7 @@ export default function RepairBooking() {
   const submit = () => {
     const e: Record<string, string> = {};
     if (f.name.trim().length < 3) e.name = lang === 'ar' ? 'الاسم مطلوب' : 'Name is required';
-    if (!/^05\d{8}$/.test(f.phone.replace(/[\s-]/g, ''))) e.phone = lang === 'ar' ? 'رقم جوال سعودي غير صحيح' : 'Invalid mobile number';
+    if (!/^((\+?967)?7[01378]\d{7}|05\d{8})$/.test(f.phone.replace(/[\s-]/g, ''))) e.phone = lang === 'ar' ? 'رقم جوال يمني غير صحيح' : 'Invalid mobile number';
     if (f.model.trim().length < 2) e.model = lang === 'ar' ? 'حدد موديل الجهاز' : 'Device model is required';
     if (f.issue.trim().length < 8) e.issue = lang === 'ar' ? 'اوصف المشكلة بالتفصيل' : 'Describe the issue in detail';
     setErrors(e);
@@ -112,7 +112,7 @@ export default function RepairBooking() {
                 <Input value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={lang === 'ar' ? 'محمد عبدالله' : 'John Smith'} />
               </Field>
               <Field label={t('checkout.phone')} required error={errors.phone}>
-                <Input value={f.phone} onChange={(e) => set('phone', e.target.value)} placeholder="0551234567" dir="ltr" inputMode="tel" />
+                <Input value={f.phone} onChange={(e) => set('phone', e.target.value)} placeholder="77XXXXXXX" dir="ltr" inputMode="tel" />
               </Field>
               <Field label={t('checkout.email')} hint={t('c.optional')}>
                 <Input value={f.email} onChange={(e) => set('email', e.target.value)} dir="ltr" type="email" />

@@ -45,7 +45,7 @@ export default function StoreLayout() {
           </p>
           <div className="hidden items-center gap-4 sm:flex">
             <a href={`tel:${co.phone ?? ''}`} className="flex items-center gap-1.5 hover:text-brand-300">
-              <Phone size={12} /> {co.phone ?? '+966 55 510 0000'}
+              <Phone size={12} /> {co.phone ?? '+967 77 510 0000'}
             </a>
             <Link to="/login" className="hover:text-brand-300">{t('nav.dashboard')}</Link>
           </div>

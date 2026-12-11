@@ -82,6 +82,47 @@ const BRANDS: [string, string, string][] = [
 
 /** [sku, ar, en, catIdx, brandIdx, cost, retail, wholesale, qty, reorder, condition] */
 type P = [string, string, string, number, number, number, number, number, number, number, string?];
+
+function productImage(p: P): string {
+  const sku = p[0].toLowerCase();
+  const name = (p[1] + ' ' + p[2]).toLowerCase();
+  // High-quality Unsplash images (stable IDs) by product type
+  if (sku.includes('ip15')) return 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=80'; // iphone
+  if (sku.includes('ip14')) return 'https://images.unsplash.com/photo-1678652197831-2d180705cd2c?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('ip13')) return 'https://images.unsplash.com/photo-1632633173522-47456de71b76?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('ip-se') || sku.includes('ip12')) return 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('sm-s24u') || sku.includes('sm-s24')) return 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('sm-a') || sku.includes('sm-m') || sku.includes('sm-s22')) return 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('xm') || sku.includes('redmi') || sku.includes('poco')) return 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('hw-')) return 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('op-') || sku.includes('vi-') || sku.includes('rm-') || sku.includes('hn-')) return 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('nk-')) return 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('tb-') || name.includes('ipad') || name.includes('tab')) return 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('wt-') || name.includes('watch')) return 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('au-') || name.includes('jbl') || name.includes('speaker') || name.includes('buds') || name.includes('ear')) return 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('pw-ank-737') || sku.includes('pw-ank-20k') || name.includes('power bank')) return 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('cbl') || name.includes('cable')) return 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('pw-') || name.includes('charger')) return 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('cv-') || name.includes('case') || name.includes('cover')) return 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('sc-') || name.includes('screen') || name.includes('protector') || name.includes('glass')) return 'https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=900&q=80';
+  if (sku.includes('sv-') || p[10] === 'service' || sku.includes('rep') || name.includes('repair')) return 'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=900&q=80';
+  // category fallback
+  const cat = p[3];
+  const byCat = [
+    'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80', // smartphones
+    'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=900&q=80', // feature phones
+    'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80', // tablets
+    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80', // watches
+    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80', // audio
+    'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80', // power
+    'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=900&q=80', // cases
+    'https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=900&q=80', // screen
+    'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=80', // cables
+    'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=80', // used
+    'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=900&q=80', // repair
+  ];
+  return byCat[cat] || byCat[0];
+}
 const PRODUCTS: P[] = [
   ['GS-IP15-256', 'آيفون 15 برو ماكس 256 جيجا', 'iPhone 15 Pro Max 256GB', 0, 0, 4180, 4890, 4620, 14, 6],
   ['GS-IP15-128', 'آيفون 15 برو 128 جيجا', 'iPhone 15 Pro 128GB', 0, 0, 3620, 4290, 4050, 22, 8],
@@ -164,32 +205,32 @@ const PRODUCTS: P[] = [
 
 const PARTNERS: [string, string, string, string, string, number, number, number][] = [
   // code, name, kind, phone, city, creditLimit, openingBalance, terms
-  ['C-1001', '????? ????? ?????', 'customer', '771000101', '?????', 50000, 0, 30],
-  ['C-1002', '??? ????? ???', 'customer', '772000102', '??', 120000, 18500, 45],
-  ['C-1003', '??? ??', 'customer', '773000103', '?????', 25000, 0, 14],
-  ['C-1004', '??? ?? ??', 'customer', '774000104', '??', 80000, 0, 30],
-  ['C-1005', '????? ?? ??', 'customer', '775000105', '??', 15000, 3200, 0],
-  ['C-1006', '??? ??? ?????', 'customer', '776000106', '??', 35000, 0, 21],
-  ['C-1007', '????? ?? ???', 'customer', '777000107', '?????', 200000, 42000, 60],
-  ['C-1008', '??? ??', 'customer', '778000108', '???', 10000, 0, 0],
-  ['C-1009', '????? ????? ??', 'customer', '770000109', '?????', 60000, 0, 30],
-  ['C-1010', '??? ????? ????? ??', 'customer', '771000110', '??', 30000, 8900, 21],
-  ['C-1011', '??? ??? ? ?? ?????', 'customer', '772000111', '?????', 5000, 0, 0],
-  ['C-1012', '??? ????? ??', 'customer', '773000112', '??', 95000, 0, 30],
-  ['S-2001', '????? ?? ???', 'supplier', '734100201', '?????', 0, -38000, 30],
-  ['S-2002', '??? ??? ??', 'supplier', '735100202', '??', 0, -22000, 45],
-  ['S-2003', '??? ????? ?????', 'supplier', '736100203', '?????', 0, -19100, 60],
-  ['S-2004', '??? ?????? ???', 'supplier', '737100204', '??', 0, -12000, 15],
-  ['S-2005', '??? ?? ?? ?????', 'supplier', '738100205', '??', 0, -6000, 30],
+  ['C-1001', 'مؤسسة النور للتجارة', 'customer', '0555100101', 'صنعاء', 50000, 0, 30],
+  ['C-1002', 'شركة الأفق للاتصالات', 'customer', '0555100102', 'عدن', 120000, 18500, 45],
+  ['C-1003', 'متجر فون تك', 'customer', '0555100103', 'تعز', 25000, 0, 14],
+  ['C-1004', 'مؤسسة الرواد التجارية', 'customer', '0555100104', 'الخبر', 80000, 0, 30],
+  ['C-1005', 'أبو خالد للتجارة', 'customer', '0555100105', 'إب', 15000, 3200, 0],
+  ['C-1006', 'مركز بلس الكترونيات', 'customer', '0555100106', 'المدينة', 35000, 0, 21],
+  ['C-1007', 'شركة الوصلات الحديثة', 'customer', '0555100107', 'تعز', 200000, 42000, 60],
+  ['C-1008', 'متجر أونلاين', 'customer', '0555100108', 'صنعاء', 10000, 0, 0],
+  ['C-1009', 'مؤسسة التقوى', 'customer', '0555100109', 'ذمار', 60000, 0, 30],
+  ['C-1010', 'متجر الجوال الحديث', 'customer', '0555100110', 'المكلا', 30000, 8900, 21],
+  ['C-1011', 'عميل نقدي — محل الحي', 'customer', '0555100111', 'صنعاء', 5000, 0, 0],
+  ['C-1012', 'شركة الإمداد كدا', 'customer', '0555100112', 'عدن', 95000, 0, 30],
+  ['S-2001', 'شركة التوزيع العالمية', 'supplier', '0544100201', 'صنعاء', 0, -38000, 30],
+  ['S-2002', 'مؤسسة الإمداد كلس', 'supplier', '0544100202', 'دبي', 0, -22000, 45],
+  ['S-2003', 'وكيل سامسونج السعودية', 'supplier', '0544100203', 'صنعاء', 0, -19100, 60],
+  ['S-2004', 'مستورد الجوالات المستعملة', 'supplier', '0544100204', 'عدن', 0, -12000, 15],
+  ['S-2005', 'مورّد قطع الغيار الأصلي', 'supplier', '0544100205', 'الخبر', 0, -6000, 30],
 ];
 
 const USERS: [string, string, string, string, number][] = [
-  ['admin', '??? ?????', 'admin', 'admin@globalstore.ye', 1],
-  ['accountant', '??? ?????', 'accountant', 'accounts@globalstore.ye', 1],
-  ['manager', '??? ??', 'manager', 'ops@globalstore.ye', 1],
-  ['tech1', '??? ??', 'technician', 'tech1@globalstore.ye', 2],
-  ['sales1', '??? ??', 'sales', 'sales@globalstore.ye', 1],
-  ['viewer', '??? ?????', 'viewer', 'viewer@globalstore.ye', 1],
+  ['admin', 'مالك الحاج', 'admin', 'admin@globalstore.ye', 1],
+  ['accountant', 'أمين الصلوي', 'accountant', 'accounts@globalstore.ye', 1],
+  ['manager', 'عبدالملك النهاري', 'manager', 'ops@globalstore.ye', 1],
+  ['tech1', 'سالم المقبلي', 'technician', 'tech1@globalstore.ye', 2],
+  ['sales1', 'نبيل الحكيمي', 'sales', 'sales@globalstore.ye', 1],
+  ['viewer', 'ياسر الشعبي', 'viewer', 'viewer@globalstore.ye', 1],
 ];
 
 const DEV_PASSWORD = 'Global@2025';
@@ -219,7 +260,7 @@ export async function buildSeed(db: any): Promise<void> {
   db.run(
     `INSERT INTO company (id,name_ar,name_en,tagline_ar,tagline_en,vat_number,cr_number,address_ar,address_en,phone,email,currency,vat_rate,fiscal_start)
      VALUES (1,'جلوبال ستور','Global Store','الجوالات وإكسسوارات — جملة وتجزئة وصيانة','Phones & Accessories — Wholesale, Retail & Repair','310123456700003','1010123456',
-             'طريق الملك فهد، حي العليا، الرياض','King Fahd Rd, Al Olaya, Sana'a','+967 77 510 0000','info@globalstore.ye','YER',0.15,'01-01')`,
+             'شارع الخمسين، صنعاء','50th St, Sana\'a, Yemen','+967 77 510 0000','info@globalstore.ye','YER',0.15,'01-01')`,
   );
   db.run(`INSERT INTO app_meta (key,value) VALUES ('version','1.0.0'),('seeded_at',datetime('now')),('base_currency','YER')`);
 
@@ -232,20 +273,20 @@ export async function buildSeed(db: any): Promise<void> {
 
   /* branches + warehouses */
   const branches = [
-    ['HQ', '?????? ??????? ? ?????', "Main Showroom ? Sana'a", 'retail', '?????'],
-    ['JED', 'فرع جدة', 'Aden Branch', 'retail', 'جدة'],
-    ['WH', 'مستودع الجملة', 'Wholesale Warehouse', 'wholesale', 'الرياض'],
-    ['RP', 'مركز الصيانة', 'Service Center', 'repair', 'الرياض'],
+    ['HQ', 'المعرض الرئيسي — الرياض', 'Main Showroom — Riyadh', 'retail', 'صنعاء'],
+    ['ADE', 'فرع عدن', 'Aden Branch', 'retail', 'عدن'],
+    ['WH', 'مستودع الجملة', 'Wholesale Warehouse', 'wholesale', 'صنعاء'],
+    ['RP', 'مركز الصيانة', 'Service Center', 'repair', 'صنعاء'],
   ];
   branches.forEach((b, i) =>
     db.run(`INSERT INTO branches (code,name_ar,name_en,kind,city,phone,address,is_active) VALUES (?,?,?,?,?,?,?,1)`,
-      [b[0], b[1], b[2], b[3], b[4], '+967 77 510 00' + i, b[1]]),
+      [b[0], b[1], b[2], b[3], b[4], +967 77 510 00' + i, b[1]]),
   );
   const warehouses = [
-    ['WH-MAIN', 'المستودع الرئيسي', 'Main Warehouse', 'main', 'الرياض'],
-    ['WH-SHOW', 'مخزن المعرض', 'Showroom Stock', 'branch', 'الرياض'],
-    ['WH-JED', 'مخزن جدة', 'Aden Stock', 'branch', 'جدة'],
-    ['WH-RPR', 'مخزن قطع الغيار', 'Repair Parts Store', 'repair', 'الرياض'],
+    ['WH-MAIN', 'المستودع الرئيسي', 'Main Warehouse', 'main', 'صنعاء'],
+    ['WH-SHOW', 'مخزن المعرض', 'Showroom Stock', 'branch', 'صنعاء'],
+    ['WH-JED', 'مخزن جدة', 'Jeddah Stock', 'branch', 'عدن'],
+    ['WH-RPR', 'مخزن قطع الغيار', 'Repair Parts Store', 'repair', 'صنعاء'],
   ];
   warehouses.forEach((w) =>
     db.run(`INSERT INTO warehouses (code,name_ar,name_en,kind,location,is_active) VALUES (?,?,?,?,?,1)`, w as any),
@@ -299,11 +340,11 @@ export async function buildSeed(db: any): Promise<void> {
   }
 
   /* employees + technicians */
-  db.run(`INSERT INTO technicians (user_id,name,specialty,skills,max_active,rating) VALUES (4,'فهد العتيبي','لوحات أم','Micro-soldering,BGA,Screen,Water damage',6,4.8)`);
+  db.run(`INSERT INTO technicians (user_id,name,specialty,skills,max_active,rating) VALUES (4,'سالم المقبلي','لوحات أم','Micro-soldering,BGA,Screen,Water damage',6,4.8)`);
   db.run(`INSERT INTO technicians (user_id,name,specialty,skills,max_active,rating) VALUES (NULL,'ماجد الزهراني','برمجيات','iOS,Android,Frp,Bypass,Data recovery',5,4.6)`);
   db.run(`INSERT INTO technicians (user_id,name,specialty,skills,max_active,rating) VALUES (NULL,'سامي خالد','قطع غيار','Disassembly,Screen replacement,Battery',7,4.4)`);
   const staff: [string, string, string, number, number, string][] = [
-    ['EMP-001', 'أحمد الشمري', 'الإدارة', 'مدير فرع', 1, '2021-03-15'],
+    ['EMP-001', 'عبدالملك النهاري', 'الإدارة', 'مدير فرع', 1, '2021-03-15'],
     ['EMP-002', 'منى الحربي', 'المحاسبة', 'محاسب رئيسي', 1, '2021-07-01'],
     ['EMP-003', 'سارة القحطاني', 'المبيعات', 'مسؤول مبيعات', 1, '2022-02-20'],
     ['EMP-004', 'خالد المطيري', 'المبيعات', 'مندوب مبيعات جملة', 3, '2022-09-10'],
