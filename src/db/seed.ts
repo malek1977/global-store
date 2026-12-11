@@ -83,46 +83,57 @@ const BRANDS: [string, string, string][] = [
 /** [sku, ar, en, catIdx, brandIdx, cost, retail, wholesale, qty, reorder, condition] */
 type P = [string, string, string, number, number, number, number, number, number, number, string?];
 
+function pickImg(images: string[], seed: string): string {
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  return images[h % images.length];
+}
+
 function productImage(p: P): string {
   const sku = p[0].toLowerCase();
   const name = (p[1] + ' ' + p[2]).toLowerCase();
-  // High-quality Unsplash images (stable IDs) by product type
-  if (sku.includes('ip15')) return 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=80'; // iphone
-  if (sku.includes('ip14')) return 'https://images.unsplash.com/photo-1678652197831-2d180705cd2c?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('ip13')) return 'https://images.unsplash.com/photo-1632633173522-47456de71b76?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('ip-se') || sku.includes('ip12')) return 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('sm-s24u') || sku.includes('sm-s24')) return 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('sm-a') || sku.includes('sm-m') || sku.includes('sm-s22')) return 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('xm') || sku.includes('redmi') || sku.includes('poco')) return 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('hw-')) return 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('op-') || sku.includes('vi-') || sku.includes('rm-') || sku.includes('hn-')) return 'https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('nk-')) return 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('tb-') || name.includes('ipad') || name.includes('tab')) return 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('wt-') || name.includes('watch')) return 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('au-') || name.includes('jbl') || name.includes('speaker') || name.includes('buds') || name.includes('ear')) return 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('pw-ank-737') || sku.includes('pw-ank-20k') || name.includes('power bank')) return 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('cbl') || name.includes('cable')) return 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('pw-') || name.includes('charger')) return 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('cv-') || name.includes('case') || name.includes('cover')) return 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('sc-') || name.includes('screen') || name.includes('protector') || name.includes('glass')) return 'https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=900&q=80';
-  if (sku.includes('sv-') || p[10] === 'service' || sku.includes('rep') || name.includes('repair')) return 'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=900&q=80';
-  // category fallback
-  const cat = p[3];
-  const byCat = [
-    'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80', // smartphones
-    'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=900&q=80', // feature phones
-    'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80', // tablets
-    'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80', // watches
-    'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80', // audio
-    'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80', // power
-    'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=900&q=80', // cases
-    'https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=900&q=80', // screen
-    'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=80', // cables
-    'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=900&q=80', // used
-    'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=900&q=80', // repair
-  ];
-  return byCat[cat] || byCat[0];
+  const U = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+
+  const SMARTPHONES = [U('photo-1511707171634-5f897ff02aa9'), U('photo-1598327105666-5b89351aff97'), U('photo-1605236453806-6ff36851218e'), U('photo-1592750475338-74b7b21085ab'), U('photo-1610945265064-0e34e5519bbf'), U('photo-1510557880182-3d4d3cba35a5')];
+  const IPHONE = [U('photo-1695048133142-1a20484d2569'), U('photo-1678652197831-2d180705cd2c'), U('photo-1632633173522-47456de71b76'), U('photo-1592750475338-74b7b21085ab'), U('photo-1510557880182-3d4d3cba35a5')];
+  const SAMSUNG = [U('photo-1610945265064-0e34e5519bbf'), U('photo-1565849904461-04a58ad377e0'), U('photo-1610945415295-d9bbf067e59c'), U('photo-1598327105666-5b89351aff97')];
+  const FEATURE = [U('photo-1574944985070-8f3ebc6b79d2'), U('photo-1533228100845-08145b01de14'), U('photo-1601784551446-20c9e07cdbdb')];
+  const TABLETS = [U('photo-1544244015-0df4b3ffc6b0'), U('photo-1561154464-82e9adf32764'), U('photo-1585790050230-5dd28404ccb9'), U('photo-1632633728024-e1fd4bef561a')];
+  const WATCHES = [U('photo-1523275335684-37898b6baf30'), U('photo-1546868871-7041f2a55e12'), U('photo-1579586337278-3befd40fd17a'), U('photo-1434494878577-86c23bcb06b9')];
+  const AUDIO = [U('photo-1505740420928-5e560c06d30e'), U('photo-1583394838336-acd977736f90'), U('photo-1600294037681-c80b4cb5b434'), U('photo-1546435770-a3e426bf472b'), U('photo-1484704849700-f032a568e944')];
+  const POWER = [U('photo-1583863788434-e58a36330cf0'), U('photo-1609091839311-d5365f9ff1c5'), U('photo-1583394838336-acd977736f90'), U('photo-1615526675159-e248c3021d3f')];
+  const CASES = [U('photo-1601593346740-925612772716'), U('photo-1603313011101-320f26a4f6f6'), U('photo-1541877944-ac82a091518a'), U('photo-1535157412991-2ef801c1748b')];
+  const SCREENS = [U('photo-1512054502232-10a0a035d672'), U('photo-1601784551446-20c9e07cdbdb'), U('photo-1592899677977-9c10ca588bbd')];
+  const BATTERIES = [U('photo-1609091839311-d5365f9ff1c5'), U('photo-1594818379496-da1e345b0ded')];
+  const STORAGE = [U('photo-1597872200969-2b65d56bd16b'), U('photo-1618410320928-25228d811631'), U('photo-1589995188373-9e8a8e34509e')];
+  const TOOLS = [U('photo-1597762470488-3877b1f538c6'), U('photo-1581092918056-0c4c3acd3789'), U('photo-1530124566582-a618bc2615dc'), U('photo-1581092160607-ee22621dd758')];
+  const ACCESSORIES = [U('photo-1615526675159-e248c3021d3f'), U('photo-1572569511254-d8f925fe2cbb'), U('photo-1586953208448-b95a79798f07'), U('photo-1600294037681-c80b4cb5b434')];
+
+  // Model/type-specific picks (SKU as seed gives stable but varied image per item)
+  if (sku.startsWith('gs-ip')) return pickImg(IPHONE, sku);
+  if (sku.startsWith('gs-sm')) return pickImg(SAMSUNG, sku);
+  if (sku.startsWith('gs-xm') || sku.startsWith('gs-redmi') || sku.includes('poco')) return pickImg(SMARTPHONES, sku);
+  if (sku.startsWith('gs-hw-') || sku.startsWith('gs-op-') || sku.startsWith('gs-vi-') || sku.startsWith('gs-rm-') || sku.startsWith('gs-hn-')) return pickImg(SMARTPHONES, sku);
+  if (sku.startsWith('gs-nk-')) return pickImg(FEATURE, sku);
+  if (sku.startsWith('gs-tb-') || name.includes('ipad') || name.includes('tab') || name.includes('tablet')) return pickImg(TABLETS, sku);
+  if (sku.startsWith('gs-wt-') || name.includes('watch')) return pickImg(WATCHES, sku);
+  if (sku.startsWith('gs-au-') || name.includes('jbl') || name.includes('speaker') || name.includes('buds') || name.includes('ear')) return pickImg(AUDIO, sku);
+  if (name.includes('power bank')) return pickImg([U('photo-1609091839311-d5365f9ff1c5'), U('photo-1594818379496-da1e345b0ded')], sku);
+  if (sku.includes('cbl') || name.includes('cable')) return pickImg([U('photo-1583863788434-e58a36330cf0'), U('photo-1615526675159-e248c3021d3f')], sku);
+  if (sku.startsWith('gs-pw-') || name.includes('charger')) return pickImg(POWER, sku);
+  if (sku.startsWith('gs-cv-') || name.includes('case') || name.includes('cover')) return pickImg(CASES, sku);
+  if (sku.startsWith('gs-sc-') || name.includes('screen') || name.includes('protector') || name.includes('glass')) return pickImg(SCREENS, sku);
+  if (sku.startsWith('gs-bt-') || name.includes('battery')) return pickImg(BATTERIES, sku);
+  if (sku.startsWith('gs-sd-') || sku.startsWith('gs-usb-') || name.includes('memory') || name.includes('ssd') || name.includes('flash')) return pickImg(STORAGE, sku);
+  if (sku.startsWith('gs-sv-') || p[10] === 'service' || name.includes('repair') || name.includes('service')) return pickImg(TOOLS, sku);
+  if (sku.startsWith('gs-tl-')) return pickImg(TOOLS, sku);
+
+  // Category fallback (each category gets its own image set)
+  const byCat = [SMARTPHONES, FEATURE, TABLETS, WATCHES, AUDIO, POWER, CASES, SCREENS, BATTERIES, STORAGE, TOOLS, ACCESSORIES];
+  const set = byCat[Math.max(0, Math.min(byCat.length - 1, p[3]))] || ACCESSORIES;
+  return pickImg(set, sku);
 }
+
 const PRODUCTS: P[] = [
   ['GS-IP15-256', 'آيفون 15 برو ماكس 256 جيجا', 'iPhone 15 Pro Max 256GB', 0, 0, 4180, 4890, 4620, 14, 6],
   ['GS-IP15-128', 'آيفون 15 برو 128 جيجا', 'iPhone 15 Pro 128GB', 0, 0, 3620, 4290, 4050, 22, 8],
@@ -368,8 +379,71 @@ export async function buildSeed(db: any): Promise<void> {
     db.exec(`SELECT id FROM accounts WHERE code='${code}'`)[0].values[0][0] as number;
 
   /* catalog */
+  const catImages: Record<string, string[]> = {
+    smartphones: [
+      'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1200&q=80',
+    ],
+    'feature-phones': [
+      'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1533228100845-08145b01de14?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=1200&q=80',
+    ],
+    tablets: [
+      'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?auto=format&fit=crop&w=1200&q=80',
+    ],
+    watches: [
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1200&q=80',
+    ],
+    audio: [
+      'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=80',
+    ],
+    chargers: [
+      'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1200&q=80',
+    ],
+    cases: [
+      'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1541877944-ac82a091518a?auto=format&fit=crop&w=1200&q=80',
+    ],
+    screens: [
+      'https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=1200&q=80',
+    ],
+    batteries: [
+      'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1200&q=80',
+    ],
+    storage: [
+      'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1618410320928-25228d811631?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1589995188373-9e8a8e34509e?auto=format&fit=crop&w=1200&q=80',
+    ],
+    tools: [
+      'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1200&q=80',
+    ],
+    accessories: [
+      'https://images.unsplash.com/photo-1615526675159-e248c3021d3f?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=1200&q=80',
+    ],
+  };
   CATEGORIES.forEach((c, i) =>
-    db.run(`INSERT INTO categories (slug,name_ar,name_en,icon,parent_id,sort) VALUES (?,?,?,?,NULL,?)`, [c[0], c[1], c[2], c[3], i]),
+    db.run(`INSERT INTO categories (slug,name_ar,name_en,icon,parent_id,sort,image) VALUES (?,?,?,?,NULL,?,?)`, [c[0], c[1], c[2], c[3], i, (catImages[c[0]] || [])[0] || null]),
   );
   BRANDS.forEach((b) => db.run(`INSERT INTO brands (slug,name_ar,name_en) VALUES (?,?,?)`, b as any));
 

@@ -9,21 +9,7 @@ import { useQuery, useCart } from '../../app/state';
 import { q, type Row } from '../../db/db';
 import { Badge, Button, EmptyState, Select } from '../../ui/primitives';
 import { money } from '../../lib/format';
-
-const CAT_IMAGES: Record<string, string> = {
-  smartphones: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1600&q=80',
-  'feature-phones': 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=1600&q=80',
-  tablets: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1600&q=80',
-  watches: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80',
-  audio: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=80',
-  chargers: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1600&q=80',
-  cases: 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=1600&q=80',
-  screens: 'https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=1600&q=80',
-  batteries: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1600&q=80',
-  storage: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1600&q=80',
-  tools: 'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=1600&q=80',
-};
-const DEFAULT_CAT_IMAGE = 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=1600&q=80';
+import { categoryImage } from '../../lib/categoryImages';
 
 export default function Catalog() {
   const { t, lang, isRTL } = useI18n();
@@ -162,7 +148,7 @@ export default function Catalog() {
 
       <div className="surface relative mb-6 overflow-hidden">
         <img
-          src={(cat && CAT_IMAGES[cat]) || DEFAULT_CAT_IMAGE}
+          src={categoryImage(cat || undefined, 0)}
           alt={activeCat ? (lang === 'ar' ? activeCat.name_ar : activeCat.name_en) : t('nav.store')}
           className="absolute inset-0 h-full w-full object-cover"
           loading="lazy"
