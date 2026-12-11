@@ -56,9 +56,16 @@ export default function ProductPage() {
       <div className="grid gap-8 lg:grid-cols-2">
         {/* ------------------------------------------------------ visual */}
         <div>
-          <div className="surface grid aspect-square place-items-center overflow-hidden bg-gradient-to-br from-ink-100 via-white to-ink-50 dark:from-white/[0.06] dark:via-ink-900 dark:to-transparent">
-            <Package size={110} className="text-brand-500/25" />
-            <div className="absolute flex gap-2 p-5">
+          <div className="surface relative grid aspect-square place-items-center overflow-hidden bg-gradient-to-br from-ink-100 via-white to-ink-50 p-6 dark:from-white/[0.06] dark:via-ink-900 dark:to-transparent">
+            {p.image ? (
+              <img src={p.image} alt={lang === 'ar' ? p.name_ar : p.name_en}
+                className="max-h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal" loading="lazy"
+                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display='none'; const fb = e.currentTarget.nextElementSibling as HTMLElement | null; if (fb) fb.style.display='grid'; }} />
+            ) : null}
+            <div className={p.image ? 'hidden place-items-center' : 'grid place-items-center'}>
+              <Package size={110} className="text-brand-500/25" />
+            </div>
+            <div className="absolute start-4 top-4 flex gap-2">
               {p.condition !== 'new' && <Badge tone="info">{p.condition === 'refurbished' ? (lang === 'ar' ? 'مجدّد' : 'Refurbished') : (lang === 'ar' ? 'مستعمل' : 'Used')}</Badge>}
               {p.warranty_months > 0 && <Badge tone="good" icon={<ShieldCheck size={12} />}>{p.warranty_months} {lang === 'ar' ? 'شهر ضمان' : 'mo warranty'}</Badge>}
             </div>

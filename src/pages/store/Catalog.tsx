@@ -227,7 +227,12 @@ export function ProductCard({ p, onAdd, compact }: { p: Row; onAdd?: () => void;
   return (
     <div className="surface card-hover group flex flex-col overflow-hidden">
       <Link to={`/product/${p.id}`} className="relative grid flex-1 place-items-center overflow-hidden bg-gradient-to-br from-ink-100 to-ink-50 p-4 dark:from-white/[0.06] dark:to-transparent">
-        <Smartphone size={compact ? 30 : 40} className="text-brand-500/35 transition duration-500 group-hover:scale-110 group-hover:text-brand-500/70" />
+        {p.image ? (
+          <img src={p.image} alt={lang === 'ar' ? p.name_ar : p.name_en} loading="lazy"
+            className="h-28 w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-105 dark:mix-blend-normal sm:h-36"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display='none'; (e.currentTarget.nextElementSibling as HTMLElement | null)?.style && ((e.currentTarget.nextElementSibling as HTMLElement).style.display='block'); }} />
+        ) : null}
+        <Smartphone size={compact ? 30 : 40} className="text-brand-500/35 transition duration-500 group-hover:scale-110 group-hover:text-brand-500/70" style={p.image ? {display:'none'} : undefined} />
         <div className="absolute start-2 top-2 flex flex-col gap-1.5">
           {p.condition && p.condition !== 'new' && <Badge tone="info">{p.condition === 'refurbished' ? (lang === 'ar' ? 'مجدّد' : 'Refurb') : (lang === 'ar' ? 'مستعمل' : 'Used')}</Badge>}
           {off > 0 && off < 80 && <Badge tone="bad">{t('prod.save')} {off}%</Badge>}
