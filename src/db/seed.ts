@@ -260,7 +260,7 @@ export async function buildSeed(db: any): Promise<void> {
   db.run(
     `INSERT INTO company (id,name_ar,name_en,tagline_ar,tagline_en,vat_number,cr_number,address_ar,address_en,phone,email,currency,vat_rate,fiscal_start)
      VALUES (1,'جلوبال ستور','Global Store','الجوالات وإكسسوارات — جملة وتجزئة وصيانة','Phones & Accessories — Wholesale, Retail & Repair','310123456700003','1010123456',
-             'شارع الخمسين، صنعاء','50th St, Sana\'a, Yemen','+967 77 510 0000','info@globalstore.ye','YER',0.15,'01-01')`,
+             'شارع الخمسين، صنعاء','50th St, Sana''a, Yemen','+967 77 510 0000','info@globalstore.ye','YER',0.15,'01-01')`,
   );
   db.run(`INSERT INTO app_meta (key,value) VALUES ('version','1.0.0'),('seeded_at',datetime('now')),('base_currency','YER')`);
 
