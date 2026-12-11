@@ -15,6 +15,7 @@ import { RequireAuth } from '../app/RequireAuth';
 import { q, type Row } from '../db/db';
 import { money } from '../lib/format';
 import { refreshInsights } from '../ai/engine';
+import { refreshNotifications, unreadCountForUser } from '../ops/notifications';
 
 export default function AppLayout() {
   const { t, lang, toggleLang, isRTL } = useI18n();
@@ -28,7 +29,13 @@ export default function AppLayout() {
 
   useEffect(() => { setOpen(false); setMenu(false); }, [loc.pathname]);
 
-  const unread = useQuery(() => q<Row>(`SELECT COUNT(*) AS v FROM ai_insights WHERE is_read=0`)[0]?.v ?? 0, []);
+  const [notifTick, setNotifTick] = useState(0);
+  useEffect(() => {
+    try { refreshNotifications(); } catch {}
+    const t = setInterval(() => { try { refreshNotifications(); setNotifTick(v=>v+1); } catch {} }, 60000);
+    return () => clearInterval(t);
+  }, []);
+  const unread = useQuery(() => (user ? unreadCountForUser(user.id, user.role) : 0), [user?.id, user?.role, notifTick]);
 
   const groups = [
     {
@@ -55,6 +62,7 @@ export default function AppLayout() {
       label: t('c.all'), items: [
         { to: '/app/ai', label: t('nav.ai'), Icon: Sparkles, perm: '' },
         { to: '/app/settings', label: t('adm.users'), Icon: ShieldCheck, perm: '' },
+        { to: '/app/notifications', label: lang === 'ar' ? 'الإشعارات' : 'Notifications', Icon: Bell, perm: '' },
       ],
     },
   ];
@@ -83,8 +91,8 @@ export default function AppLayout() {
                           : 'text-ink-600 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-white/5'}`}>
                     <Icon size={17} className="shrink-0" />
                     <span className="truncate">{label}</span>
-                    {to === '/app/ai' && unread > 0 && (
-                      <span className="num ms-auto rounded-full bg-ai-500 px-1.5 text-[10px] font-bold text-white">{unread}</span>
+                    {to === '/app/notifications' && unread > 0 && (
+                      <span className="num ms-auto rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{unread}</span>
                     )}
                   </NavLink>
                 ))}

@@ -106,7 +106,36 @@ export async function initDB(): Promise<Database> {
     await buildSeed(db);          // MUST be awaited: PBKDF2 hashing of the demo
     await persist();              // users is slow — persisting early stores a partial DB
   }
+  migrateDB(db);
   return db!;
+}
+
+function migrateDB(d: Database) {
+  // Lightweight migrations for existing persisted snapshots.
+  d.run(`CREATE TABLE IF NOT EXISTS notifications (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    dedupe_key  TEXT NOT NULL UNIQUE,
+    kind        TEXT NOT NULL,
+    severity    TEXT NOT NULL DEFAULT 'info',
+    module      TEXT NOT NULL DEFAULT 'system',
+    title_ar    TEXT NOT NULL,
+    title_en    TEXT NOT NULL,
+    body_ar     TEXT,
+    body_en     TEXT,
+    link        TEXT,
+    entity_type TEXT,
+    entity_id   INTEGER,
+    roles       TEXT NOT NULL DEFAULT '*',
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+  )`);
+  d.run(`CREATE INDEX IF NOT EXISTS ix_notifications_sev ON notifications(severity, updated_at)`);
+  d.run(`CREATE TABLE IF NOT EXISTS notification_reads (
+    notification_id INTEGER NOT NULL REFERENCES notifications(id) ON DELETE CASCADE,
+    user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    read_at         TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (notification_id, user_id)
+  )`);
 }
 
 export function getDB(): Database {

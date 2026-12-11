@@ -421,6 +421,33 @@ CREATE TABLE IF NOT EXISTS ai_insights (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+
+-- ------------------------------------------------------ notifications
+CREATE TABLE IF NOT EXISTS notifications (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  dedupe_key  TEXT NOT NULL UNIQUE,
+  kind        TEXT NOT NULL,                 -- stock|receivable|payable|repair|system|ai
+  severity    TEXT NOT NULL DEFAULT 'info',  -- info|warn|critical
+  module      TEXT NOT NULL DEFAULT 'system',
+  title_ar    TEXT NOT NULL,
+  title_en    TEXT NOT NULL,
+  body_ar     TEXT,
+  body_en     TEXT,
+  link        TEXT,
+  entity_type TEXT,
+  entity_id   INTEGER,
+  roles       TEXT NOT NULL DEFAULT '*',     -- '*' or csv roles
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS ix_notifications_sev ON notifications(severity, updated_at);
+
+CREATE TABLE IF NOT EXISTS notification_reads (
+  notification_id INTEGER NOT NULL REFERENCES notifications(id) ON DELETE CASCADE,
+  user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  read_at         TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (notification_id, user_id)
+);
 CREATE TABLE IF NOT EXISTS ai_messages (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   session_id TEXT NOT NULL,

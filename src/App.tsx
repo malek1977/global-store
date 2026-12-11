@@ -35,6 +35,7 @@ const PaymentsPage = lazy(() => import('./pages/accounting/Payments'));
 const VatPage = lazy(() => import('./pages/accounting/VatPage'));
 
 const Assistant = lazy(() => import('./pages/ai/Assistant'));
+const Notifications = lazy(() => import('./pages/admin/Notifications'));
 
 const StoreLayout = lazy(() => import('./layouts/StoreLayout'));
 const AppLayout = lazy(() => import('./layouts/AppLayout'));
@@ -91,6 +92,7 @@ function Boot() {
           <Route path="accounting/vat" element={<VatPage />} />
 
           <Route path="ai" element={<Assistant />} />
+          <Route path="notifications" element={<Notifications />} />
           <Route path="*" element={<Navigate to="/app/dashboard" replace />} />
         </Route>
 
