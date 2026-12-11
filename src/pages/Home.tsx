@@ -48,10 +48,12 @@ export default function Home() {
             (SELECT COUNT(DISTINCT customer_name) FROM repair_tickets) AS customers`), [1]);
 
   const deals = useQuery(() => q<Row>(
-    `SELECT id, sku, name_ar, name_en, retail_price, cost_price, qty FROM products
-     WHERE is_active=1 AND is_service=0 AND qty > 0
-       AND (cost_price*1.35) > retail_price
-     ORDER BY (retail_price - cost_price*1.35) DESC LIMIT 4`), []);
+    `SELECT p.id, p.sku, p.name_ar, p.name_en, p.retail_price, p.wholesale_price, p.cost_price, p.qty, p.image,
+            c.slug AS cat_slug, c.name_ar AS cat_ar, c.name_en AS cat_en
+     FROM products p LEFT JOIN categories c ON c.id=p.category_id
+     WHERE p.is_active=1 AND p.is_service=0 AND p.qty > 0
+       AND (p.cost_price*1.35) > p.retail_price
+     ORDER BY (p.retail_price - p.cost_price*1.35) DESC LIMIT 4`), []);
 
   const repairHighlight = useQuery(() => q<Row>(
     `SELECT ticket_no, device_brand, device_model, status, ai_eta_hours FROM repair_tickets
@@ -192,16 +194,26 @@ export default function Home() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {deals.map((p) => {
                 const off = Math.round(((p.cost_price * 1.35 - p.retail_price) / (p.cost_price * 1.35)) * 100);
+                const img = p.image || categoryImage(p.cat_slug, p.id);
                 return (
-                  <Link key={p.id} to={`/product/${p.id}`} className="group overflow-hidden rounded-2xl bg-white/[0.04] p-5 ring-1 ring-white/10 transition hover:bg-white/[0.08]">
-                    <div className="mb-4 flex items-start justify-between">
-                      <div className="grid h-14 w-14 place-items-center rounded-xl bg-brand-500/15 text-brand-300"><Smartphone size={24} /></div>
-                      <Badge tone="bad">{t('prod.save')} {off}%</Badge>
+                  <Link key={p.id} to={`/product/${p.id}`} className="group overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 transition hover:bg-white/[0.08]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.03]">
+                      <img src={img} alt={lang==='ar'?p.name_ar:p.name_en} loading="lazy"
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        onError={(e)=>{ (e.currentTarget as HTMLImageElement).src = categoryImage(p.cat_slug, 0); }} />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
+                      <div className="absolute start-3 top-3"><Badge tone="bad">{t('prod.save')} {off}%</Badge></div>
+                      <div className="absolute bottom-3 start-3 end-3">
+                        <p className="text-[11px] text-white/70">{lang==='ar'?p.cat_ar:p.cat_en}</p>
+                        <p className="line-clamp-2 text-sm font-semibold text-white">{lang === 'ar' ? p.name_ar : p.name_en}</p>
+                      </div>
                     </div>
-                    <p className="line-clamp-2 text-sm font-semibold">{lang === 'ar' ? p.name_ar : p.name_en}</p>
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className="num text-lg font-extrabold text-brand-400">{money(p.retail_price, 'YER', lang)}</span>
-                      <span className="num text-xs text-ink-500 line-through">{money(Math.round(p.cost_price * 1.35), 'YER', lang)}</span>
+                    <div className="p-4">
+                      <div className="flex items-baseline gap-2">
+                        <span className="num text-lg font-extrabold text-brand-400">{money(p.retail_price, 'YER', lang)}</span>
+                        <span className="num text-xs text-ink-500 line-through">{money(Math.round(p.cost_price * 1.35), 'YER', lang)}</span>
+                      </div>
+                      {p.wholesale_price > 0 && <p className="mt-1 text-[11px] text-signal-400">{lang==='ar'?'جملة:':'Wholesale:'} <span className="num font-semibold">{money(p.wholesale_price,'YER',lang)}</span></p>}
                     </div>
                   </Link>
                 );
