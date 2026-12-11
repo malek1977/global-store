@@ -1,5 +1,5 @@
 ﻿/* =====================================================================
- *  GLOBAL STORE â€” App shell, routing, guards
+ *  GLOBAL STORE — App shell, routing, guards
  * ===================================================================== */
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
@@ -51,7 +51,7 @@ function Boot() {
           <div className="h-1 w-40 overflow-hidden rounded-full bg-ink-200 dark:bg-white/10">
             <div className="h-full w-1/3 animate-[shimmer_1.2s_infinite] rounded-full bg-brand-500" />
           </div>
-          <p className="text-sm font-medium text-ink-500">ط¬ط§ط±ظچ طھط¬ظ‡ظٹط² ظ‚ط§ط¹ط¯ط© ط¨ظٹط§ظ†ط§طھ ط¬ظ„ظˆط¨ط§ظ„ ط³طھظˆط±â€¦</p>
+          <p className="text-sm font-medium text-ink-500">جارٍ تجهيز قاعدة بيانات جلوبال ستور…</p>
         </div>
       </div>
     );
