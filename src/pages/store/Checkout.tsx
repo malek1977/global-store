@@ -151,20 +151,20 @@ export default function Checkout() {
                 <div key={i.product_id} className="flex items-center gap-3 text-sm">
                   <span className="num grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-500/15 text-[11px] font-bold text-brand-700 dark:text-brand-300">{i.qty}×</span>
                   <span className="min-w-0 flex-1 truncate">{lang === 'ar' ? i.name : i.nameEn}</span>
-                  <span className="num shrink-0 font-semibold">{money(i.price * i.qty, 'SAR', lang)}</span>
+                  <span className="num shrink-0 font-semibold">{money(i.price * i.qty, 'YER', lang)}</span>
                 </div>
               ))}
             </div>
             <div className="divider" />
             <dl className="space-y-2.5 text-sm">
-              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.subtotal')}</dt><dd className="num font-semibold">{money(cart.subtotal, 'SAR', lang)}</dd></div>
-              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.vat')}</dt><dd className="num font-semibold">{money(cart.vat, 'SAR', lang)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.subtotal')}</dt><dd className="num font-semibold">{money(cart.subtotal, 'YER', lang)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.vat')}</dt><dd className="num font-semibold">{money(cart.vat, 'YER', lang)}</dd></div>
               <div className="flex justify-between"><dt className="text-ink-500">{t('cart.shipping')}</dt><dd className="font-bold text-signal-600 dark:text-signal-400">{t('cart.free')}</dd></div>
             </dl>
             <div className="divider" />
             <div className="flex items-baseline justify-between">
               <span className="font-bold">{t('cart.total')}</span>
-              <span className="num text-xl font-extrabold text-brand-600 dark:text-brand-400">{money(cart.total, 'SAR', lang)}</span>
+              <span className="num text-xl font-extrabold text-brand-600 dark:text-brand-400">{money(cart.total, 'YER', lang)}</span>
             </div>
 
             <Button size="lg" className="mt-5 w-full" loading={busy} onClick={submit}>

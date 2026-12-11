@@ -4,10 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#F26722" />
-    <meta name="description" content="جلوبال ستور — الجملة والتجزئة وصيانة الجوالات والإكسسوارات. Global Store — wholesale, retail & phone repair." />
-    <!-- 'unsafe-inline' in script-src is required because the host injects its own
-         inline analytics script; without it the page renders blank. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" />
+    <meta name="description" content="جلوبال ستور - متجر الجوالات والإكسسوارات، نظام محاسبة، إدارة الصيانة والمخزون. Global Store - phones, accessories, accounting and repair management." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; connect-src 'self' data: blob: https:; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,8 +13,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>جلوبال ستور | Global Store</title>
     <style>
-      /* Pre-hydration shell: guarantees the user never sees a blank white page,
-         even if the JS bundle fails to execute. */
       #gs-boot {
         position: fixed; inset: 0; z-index: 9999;
         display: grid; place-items: center;
@@ -42,17 +38,15 @@
   </head>
   <body>
     <div id="root"></div>
-
     <div id="gs-boot">
       <div class="box">
         <div class="mark"></div>
         <h1>جلوبال ستور</h1>
-        <p>جارٍ تجهيز النظام…</p>
+        <p>جاري تحميل النظام...</p>
         <div class="bar"><i></i></div>
         <p class="err" id="gs-boot-err"></p>
       </div>
     </div>
-
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

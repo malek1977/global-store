@@ -125,7 +125,7 @@ export default function Catalog() {
       <div>
         <div className="mb-2 flex items-center justify-between">
           <p className="label !mb-0">{t('prod.price')}</p>
-          <span className="num text-xs font-bold text-brand-600 dark:text-brand-400">{money(priceMax, 'SAR', lang, 0)}</span>
+          <span className="num text-xs font-bold text-brand-600 dark:text-brand-400">{money(priceMax, 'YER', lang, 0)}</span>
         </div>
         <input type="range" min={0} max={priceCap} step={50} value={priceMax}
           onChange={(e) => setPriceMax(+e.target.value)}
@@ -247,9 +247,9 @@ export function ProductCard({ p, onAdd, compact }: { p: Row; onAdd?: () => void;
 
         <div className="mt-3 flex items-end justify-between gap-2">
           <div>
-            <p className="num text-base font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'SAR', lang)}</p>
+            <p className="num text-base font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'YER', lang)}</p>
             {p.wholesale_price > 0 && (
-              <p className="num text-[10px] text-ink-400">{t('prod.wholesaleFrom')} {money(p.wholesale_price, 'SAR', lang, 0)}</p>
+              <p className="num text-[10px] text-ink-400">{t('prod.wholesaleFrom')} {money(p.wholesale_price, 'YER', lang, 0)}</p>
             )}
           </div>
           {low && <Badge tone="warn">{p.qty} {lang === 'ar' ? 'متبقٍ' : 'left'}</Badge>}

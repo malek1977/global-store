@@ -18,7 +18,7 @@ export function currencySymbol(cur: string): string {
   return CURRENCIES[cur]?.symbol ?? cur;
 }
 
-export function money(v: number | null | undefined, cur = 'SAR', lang: Lang = 'ar', digits = 2): string {
+export function money(v: number | null | undefined, cur = 'YER', lang: Lang = 'ar', digits = 2): string {
   const n = Number(v ?? 0);
   const fmt = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US', {
     minimumFractionDigits: digits,

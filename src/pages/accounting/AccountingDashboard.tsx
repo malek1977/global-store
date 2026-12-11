@@ -93,11 +93,11 @@ export default function AccountingDashboard() {
           )}
 
           <div className="stat-grid">
-            <StatCard label={t('acc.net')} value={money(pl.netProfit, 'SAR', lang)} icon={<TrendingUp size={19} />}
+            <StatCard label={t('acc.net')} value={money(pl.netProfit, 'YER', lang)} icon={<TrendingUp size={19} />}
               tone={pl.netProfit >= 0 ? 'good' : 'bad'} delta={pl.netMarginPct} sub={t('dash.profit')} />
-            <StatCard label={t('acc.gross')} value={money(pl.gross, 'SAR', lang)} icon={<Wallet size={19} />} tone="brand" delta={pl.grossMarginPct} />
-            <StatCard label={t('acc.liabilities')} value={money(bs.totalLiab, 'SAR', lang)} icon={<Landmark size={19} />} tone="bad" />
-            <StatCard label={t('acc.equity')} value={money(bs.totalEquity, 'SAR', lang)} icon={<Building2 size={19} />} tone="info" />
+            <StatCard label={t('acc.gross')} value={money(pl.gross, 'YER', lang)} icon={<Wallet size={19} />} tone="brand" delta={pl.grossMarginPct} />
+            <StatCard label={t('acc.liabilities')} value={money(bs.totalLiab, 'YER', lang)} icon={<Landmark size={19} />} tone="bad" />
+            <StatCard label={t('acc.equity')} value={money(bs.totalEquity, 'YER', lang)} icon={<Building2 size={19} />} tone="info" />
           </div>
 
           <Card>
@@ -133,11 +133,11 @@ export default function AccountingDashboard() {
                 <CheckRow ok={tb.balanced}
                   good={lang === 'ar' ? 'ميزان المراجعة متوازن' : 'Trial balance balances'}
                   bad={lang === 'ar' ? 'ميزان المراجعة غير متوازن' : 'Trial balance out of balance'}
-                  detail={`${money(tb.totalDebit, 'SAR', lang)} = ${money(tb.totalCredit, 'SAR', lang)}`} />
+                  detail={`${money(tb.totalDebit, 'YER', lang)} = ${money(tb.totalCredit, 'YER', lang)}`} />
                 <CheckRow ok={bs.balanced}
                   good={lang === 'ar' ? 'الميزانية العمومية متوازنة' : 'Balance sheet balances'}
                   bad={lang === 'ar' ? 'الميزانية غير متوازنة' : 'Balance sheet out of balance'}
-                  detail={`${money(bs.totalAssets, 'SAR', lang)} = ${money(bs.liabilitiesAndEquity, 'SAR', lang)}`} />
+                  detail={`${money(bs.totalAssets, 'YER', lang)} = ${money(bs.liabilitiesAndEquity, 'YER', lang)}`} />
                 <div className="rounded-xl bg-ink-50 p-4 dark:bg-white/5">
                   <p className="num text-center text-3xl font-extrabold text-brand-600 dark:text-brand-400">
                     {tb.balanced ? toArabicDigits(tb.rows.filter((r) => r.balance !== 0).length) : '—'}
@@ -222,8 +222,8 @@ export default function AccountingDashboard() {
               <tfoot className="bg-ink-50 font-bold dark:bg-white/5">
                 <tr>
                   <td colSpan={2} className="px-4 py-3">{t('c.total')}</td>
-                  <td className="num px-4 py-3 text-end">{money(tb.totalDebit, 'SAR', lang)}</td>
-                  <td className="num px-4 py-3 text-end">{money(tb.totalCredit, 'SAR', lang)}</td>
+                  <td className="num px-4 py-3 text-end">{money(tb.totalDebit, 'YER', lang)}</td>
+                  <td className="num px-4 py-3 text-end">{money(tb.totalCredit, 'YER', lang)}</td>
                   <td className="px-4 py-3 text-end">{tb.balanced ? '✅' : '⚠️'}</td>
                 </tr>
               </tfoot>
@@ -269,7 +269,7 @@ export default function AccountingDashboard() {
             <div className="rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 p-5 text-white">
               <div className="flex items-baseline justify-between">
                 <p className="text-sm font-bold opacity-90">{t('acc.net')}</p>
-                <p className="num text-3xl font-extrabold">{money(pl.netProfit, 'SAR', lang)}</p>
+                <p className="num text-3xl font-extrabold">{money(pl.netProfit, 'YER', lang)}</p>
               </div>
               <p className="num mt-1 text-xs opacity-85">{lang === 'ar' ? 'هامش صافي' : 'Net margin'}: {pl.netMarginPct}%</p>
             </div>
@@ -304,10 +304,10 @@ export default function AccountingDashboard() {
           <div className={`mt-5 rounded-2xl p-5 ${bs.balanced ? 'bg-signal-500/10' : 'bg-red-500/10'}`}>
             <div className="flex items-center justify-between">
               <p className="text-sm font-bold">{t('c.total')}</p>
-              <p className="num text-2xl font-extrabold">{money(bs.totalAssets, 'SAR', lang)}</p>
+              <p className="num text-2xl font-extrabold">{money(bs.totalAssets, 'YER', lang)}</p>
             </div>
             <p className="mt-1 text-xs text-ink-500">
-              {bs.balanced ? `✅ ${lang === 'ar' ? 'الأصول = الخصوم + حقوق الملكية' : 'Assets = Liabilities + Equity'}` : `⚠️ ${lang === 'ar' ? 'فرق' : 'Difference'}: ${money(bs.difference, 'SAR', lang)}`}
+              {bs.balanced ? `✅ ${lang === 'ar' ? 'الأصول = الخصوم + حقوق الملكية' : 'Assets = Liabilities + Equity'}` : `⚠️ ${lang === 'ar' ? 'فرق' : 'Difference'}: ${money(bs.difference, 'YER', lang)}`}
             </p>
           </div>
         </Card>
@@ -320,18 +320,18 @@ export default function AccountingDashboard() {
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-ink-100 p-5 dark:border-white/10">
               <p className="label">{t('acc.outputVat')}</p>
-              <p className="num text-2xl font-extrabold text-red-500">{money(vat.outputVat, 'SAR', lang)}</p>
-              <p className="num mt-1 text-[11px] text-ink-400">{lang === 'ar' ? 'أساس' : 'base'}: {money(vat.salesBase, 'SAR', lang)}</p>
+              <p className="num text-2xl font-extrabold text-red-500">{money(vat.outputVat, 'YER', lang)}</p>
+              <p className="num mt-1 text-[11px] text-ink-400">{lang === 'ar' ? 'أساس' : 'base'}: {money(vat.salesBase, 'YER', lang)}</p>
             </div>
             <div className="rounded-2xl border border-ink-100 p-5 dark:border-white/10">
               <p className="label">{t('acc.inputVat')}</p>
-              <p className="num text-2xl font-extrabold text-signal-600 dark:text-signal-400">{money(vat.inputVat, 'SAR', lang)}</p>
-              <p className="num mt-1 text-[11px] text-ink-400">{lang === 'ar' ? 'أساس' : 'base'}: {money(vat.purchaseBase, 'SAR', lang)}</p>
+              <p className="num text-2xl font-extrabold text-signal-600 dark:text-signal-400">{money(vat.inputVat, 'YER', lang)}</p>
+              <p className="num mt-1 text-[11px] text-ink-400">{lang === 'ar' ? 'أساس' : 'base'}: {money(vat.purchaseBase, 'YER', lang)}</p>
             </div>
             <div className={`rounded-2xl p-5 ${vat.netPayable >= 0 ? 'bg-red-500/10' : 'bg-signal-500/10'}`}>
               <p className="label">{t('acc.netVat')}</p>
               <p className={`num text-2xl font-extrabold ${vat.netPayable >= 0 ? 'text-red-500' : 'text-signal-600 dark:text-signal-400'}`}>
-                {money(Math.abs(vat.netPayable), 'SAR', lang)}
+                {money(Math.abs(vat.netPayable), 'YER', lang)}
               </p>
               <p className="mt-1 text-[11px] font-bold">{vat.direction === 'payable' ? (lang === 'ar' ? 'مستحق للجهة' : 'Payable to authority') : (lang === 'ar' ? 'مسترد' : 'Refundable')}</p>
             </div>
@@ -396,7 +396,7 @@ function SumRow({ l, v, strong, neg, big, tone }: { l: string; v: number; strong
     <div className={`flex items-center justify-between ${strong ? 'border-t border-ink-100 pt-2.5 dark:border-white/10' : ''}`}>
       <span className={strong ? 'font-bold' : 'text-ink-500'}>{l}</span>
       <span className={`num font-bold ${big ? 'text-lg' : strong ? 'text-sm' : ''} ${tone === 'good' ? 'text-signal-600 dark:text-signal-400' : tone === 'bad' ? 'text-red-500' : ''} ${neg ? 'text-red-500' : ''}`}>
-        {money(v, 'SAR', 'en')}
+        {money(v, 'YER', 'en')}
       </span>
     </div>
   );
@@ -407,7 +407,7 @@ function Group({ title, total, children }: { title: string; total: number; child
     <div className="overflow-hidden rounded-2xl border border-ink-100 dark:border-white/10">
       <div className="flex items-center justify-between bg-ink-50 px-4 py-3 dark:bg-white/5">
         <p className="text-xs font-bold uppercase tracking-wider">{title}</p>
-        <p className="num text-sm font-extrabold">{money(total, 'SAR', 'en')}</p>
+        <p className="num text-sm font-extrabold">{money(total, 'YER', 'en')}</p>
       </div>
       <div className="space-y-0 px-4 py-3">{children}</div>
     </div>
@@ -418,7 +418,7 @@ function Line({ l, v, strong, neg }: { l: string; v: number; strong?: boolean; n
   return (
     <div className={`flex items-center justify-between py-1.5 text-sm ${strong ? 'mt-1 border-t border-ink-100 font-bold dark:border-white/10' : ''}`}>
       <span className={strong ? '' : 'text-ink-500'}>{l}</span>
-      <span className={`num ${strong ? 'font-extrabold' : 'font-semibold'} ${neg ? 'text-red-500' : ''}`}>{money(v, 'SAR', 'en')}</span>
+      <span className={`num ${strong ? 'font-extrabold' : 'font-semibold'} ${neg ? 'text-red-500' : ''}`}>{money(v, 'YER', 'en')}</span>
     </div>
   );
 }
@@ -540,7 +540,7 @@ function JournalModal({ open, onClose, accounts, onDone }: {
         <div className={`flex items-center justify-between rounded-xl p-4 text-sm font-bold ${balanced ? 'bg-signal-500/10 text-signal-700 dark:text-signal-400' : 'bg-red-500/10 text-red-500'}`}>
           <span>{t('acc.unbalancedError')}</span>
           <span className="num">
-            {money(dr, 'SAR', 'en')} / {money(cr, 'SAR', 'en')}
+            {money(dr, 'YER', 'en')} / {money(cr, 'YER', 'en')}
           </span>
         </div>
 

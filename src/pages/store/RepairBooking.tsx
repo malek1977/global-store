@@ -176,7 +176,7 @@ export default function RepairBooking() {
                     <Line l={t('adm.confidence')} v={`${Math.round(preview.confidence * 100)}%`} tone="ai" />
                     <Line l={t('adm.risk')} v={preview.risk === 'high' ? (lang === 'ar' ? 'مرتفعة' : 'High') : preview.risk === 'med' ? (lang === 'ar' ? 'متوسطة' : 'Medium') : (lang === 'ar' ? 'منخفضة' : 'Low')}
                       tone={preview.risk === 'high' ? 'bad' : preview.risk === 'med' ? 'warn' : 'good'} />
-                    {preview.estCost > 0 && <Line l={lang === 'ar' ? 'سعر متوقع' : 'Expected cost'} v={money(preview.estCost, 'SAR', lang)} />}
+                    {preview.estCost > 0 && <Line l={lang === 'ar' ? 'سعر متوقع' : 'Expected cost'} v={money(preview.estCost, 'YER', lang)} />}
                     <div className="rounded-xl bg-ink-50 p-3 dark:bg-white/5">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">{lang === 'ar' ? 'قطع الغيار المتوقعة' : 'Likely parts'}</p>
                       <ul className="mt-1.5 space-y-1">

@@ -166,7 +166,7 @@ export default function Assistant() {
                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,.18)" vertical={false} />
                             <XAxis dataKey="label" tick={{ fontSize: 9, fill: '#94A3B8' }} />
                             <YAxis tick={{ fontSize: 9, fill: '#94A3B8' }} />
-                            <Tooltip content={<ChartTip currency="SAR" />} />
+                            <Tooltip content={<ChartTip currency="YER" />} />
                             <Bar dataKey="value" fill="#7C5CFF" radius={[4, 4, 0, 0]} />
                           </BarChart>
                         </ResponsiveContainer>
@@ -325,7 +325,7 @@ function RecommendView() {
                   <td className="text-end"><Badge tone={r.daysOfCover < 7 ? 'bad' : r.daysOfCover < 20 ? 'warn' : 'good'}>
                     {r.daysOfCover > 900 ? '∞' : `${r.daysOfCover}d`}</Badge></td>
                   <td className="num text-end text-xs font-bold text-brand-600 dark:text-brand-400">{num(r.suggestQty, lang)}</td>
-                  <td className="num text-end text-xs">{money(r.suggestCost, 'SAR', lang)}</td>
+                  <td className="num text-end text-xs">{money(r.suggestCost, 'YER', lang)}</td>
                 </tr>
               ))}
             </tbody>
@@ -347,8 +347,8 @@ function RecommendView() {
                   <td className="max-w-[260px]"><p className="truncate text-xs font-semibold">{lang === 'ar' ? p.name_ar : p.name_en}</p>
                     <p className="num text-[10px] text-ink-400">{p.sku}</p></td>
                   <td className="num text-end text-xs">{num(p.units, lang)}</td>
-                  <td className="num text-end text-xs">{money(p.revenue, 'SAR', lang)}</td>
-                  <td className="num text-end text-xs font-bold text-signal-600 dark:text-signal-400">{money(p.profit, 'SAR', lang)}</td>
+                  <td className="num text-end text-xs">{money(p.revenue, 'YER', lang)}</td>
+                  <td className="num text-end text-xs font-bold text-signal-600 dark:text-signal-400">{money(p.profit, 'YER', lang)}</td>
                   <td className="text-end"><Badge tone={p.margin > 20 ? 'good' : p.margin > 10 ? 'warn' : 'bad'}>{p.margin.toFixed(1)}%</Badge></td>
                   <td className="num text-end text-xs">{num(p.stock, lang)}</td>
                 </tr>
@@ -364,7 +364,7 @@ function RecommendView() {
             <div key={g.tier} className="rounded-2xl border border-ink-100 p-4 text-center dark:border-white/10">
               <p className="num text-2xl font-extrabold">{g.count}</p>
               <p className="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-ink-400">{g.tier}</p>
-              <p className="num mt-2 text-xs font-bold text-brand-600 dark:text-brand-400">{money(g.revenue, 'SAR', lang)}</p>
+              <p className="num mt-2 text-xs font-bold text-brand-600 dark:text-brand-400">{money(g.revenue, 'YER', lang)}</p>
             </div>
           ))}
         </div>

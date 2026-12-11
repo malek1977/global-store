@@ -72,9 +72,9 @@ export default function VatPage() {
       </Card>
 
       <div className="stat-grid">
-        <StatCard label={t('acc.outputVat')} value={money(v.outputVat, 'SAR', lang)} icon={<Percent size={19} />} tone="bad" sub={`${lang === 'ar' ? 'أساس' : 'base'} ${money(v.salesBase, 'SAR', lang)}`} />
-        <StatCard label={t('acc.inputVat')} value={money(v.inputVat, 'SAR', lang)} icon={<Percent size={19} />} tone="good" sub={`${lang === 'ar' ? 'أساس' : 'base'} ${money(v.purchaseBase, 'SAR', lang)}`} />
-        <StatCard label={t('acc.netVat')} value={money(Math.abs(v.netPayable), 'SAR', lang)} tone={v.netPayable >= 0 ? 'bad' : 'good'}
+        <StatCard label={t('acc.outputVat')} value={money(v.outputVat, 'YER', lang)} icon={<Percent size={19} />} tone="bad" sub={`${lang === 'ar' ? 'أساس' : 'base'} ${money(v.salesBase, 'YER', lang)}`} />
+        <StatCard label={t('acc.inputVat')} value={money(v.inputVat, 'YER', lang)} icon={<Percent size={19} />} tone="good" sub={`${lang === 'ar' ? 'أساس' : 'base'} ${money(v.purchaseBase, 'YER', lang)}`} />
+        <StatCard label={t('acc.netVat')} value={money(Math.abs(v.netPayable), 'YER', lang)} tone={v.netPayable >= 0 ? 'bad' : 'good'}
           sub={v.direction === 'payable' ? (lang === 'ar' ? 'مستحق للجهة' : 'Payable') : (lang === 'ar' ? 'مسترد' : 'Refundable')} />
         <StatCard label={lang === 'ar' ? 'المعدل الفعلي' : 'Effective rate'}
           value={`${v.salesBase ? ((v.netPayable / v.salesBase) * 100).toFixed(2) : '0.00'}%`} tone="info" />
@@ -120,11 +120,11 @@ export default function VatPage() {
         </div>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {[
-            [lang === 'ar' ? 'مبيعات خاضعة' : 'Taxable sales', money(v.salesBase, 'SAR', lang)],
-            [t('acc.outputVat'), money(v.outputVat, 'SAR', lang)],
-            [lang === 'ar' ? 'مشتريات خاضعة' : 'Taxable purchases', money(v.purchaseBase, 'SAR', lang)],
-            [t('acc.inputVat'), money(v.inputVat, 'SAR', lang)],
-            [t('acc.netVat'), money(Math.abs(v.netPayable), 'SAR', lang)],
+            [lang === 'ar' ? 'مبيعات خاضعة' : 'Taxable sales', money(v.salesBase, 'YER', lang)],
+            [t('acc.outputVat'), money(v.outputVat, 'YER', lang)],
+            [lang === 'ar' ? 'مشتريات خاضعة' : 'Taxable purchases', money(v.purchaseBase, 'YER', lang)],
+            [t('acc.inputVat'), money(v.inputVat, 'YER', lang)],
+            [t('acc.netVat'), money(Math.abs(v.netPayable), 'YER', lang)],
           ].map(([l, val], i) => (
             <div key={l as string} className={`rounded-xl p-4 ${i === 4 ? 'col-span-3 bg-ink-900 text-white dark:bg-white/10 dark:text-ink-900' : 'bg-ink-50 dark:bg-white/5'}`}>
               <p className="text-[11px] font-bold uppercase tracking-wider opacity-70">{l as string}</p>

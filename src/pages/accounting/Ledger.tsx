@@ -55,10 +55,10 @@ export default function Ledger() {
       </Card>
 
       <div className="stat-grid">
-        <StatCard label={lang === 'ar' ? 'رصيد افتتاحي' : 'Opening'} value={money(data.opening, 'SAR', lang)} icon={<BookOpen size={19} />} tone="info" />
-        <StatCard label={lang === 'ar' ? 'إجمالي المدين' : 'Total debits'} value={money(data.rows.reduce((s: number, r: any) => s + r.debit, 0), 'SAR', lang)} tone="brand" />
-        <StatCard label={lang === 'ar' ? 'إجمالي الدائن' : 'Total credits'} value={money(data.rows.reduce((s: number, r: any) => s + r.credit, 0), 'SAR', lang)} tone="info" />
-        <StatCard label={t('acc.balance')} value={money(data.closing, 'SAR', lang)} icon={<ArrowRightLeft size={19} />}
+        <StatCard label={lang === 'ar' ? 'رصيد افتتاحي' : 'Opening'} value={money(data.opening, 'YER', lang)} icon={<BookOpen size={19} />} tone="info" />
+        <StatCard label={lang === 'ar' ? 'إجمالي المدين' : 'Total debits'} value={money(data.rows.reduce((s: number, r: any) => s + r.debit, 0), 'YER', lang)} tone="brand" />
+        <StatCard label={lang === 'ar' ? 'إجمالي الدائن' : 'Total credits'} value={money(data.rows.reduce((s: number, r: any) => s + r.credit, 0), 'YER', lang)} tone="info" />
+        <StatCard label={t('acc.balance')} value={money(data.closing, 'YER', lang)} icon={<ArrowRightLeft size={19} />}
           tone={data.closing > 0 ? 'good' : 'bad'} />
       </div>
 

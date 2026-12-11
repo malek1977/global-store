@@ -1,24 +1,28 @@
-services:
+﻿services:
   - type: web
-    name: global-store-api
+    name: global-store
     runtime: node
     plan: starter
+    rootDir: server
     buildCommand: npm ci --omit=dev
-    startCommand: node src/index.js
+    startCommand: node src/migrate.js && node src/index.js
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: HOST
+        value: 0.0.0.0
       - key: JWT_SECRET
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: global-store-db
-          property: connectionString
+        value: file:/var/data/global-store.db
       - key: CORS_ORIGINS
         sync: false
-databases:
-  - name: global-store-db
-    plan: free
-    databaseName: globalstore
-    user: globalstore
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: global-store-data
+      mountPath: /var/data
+      sizeGB: 1

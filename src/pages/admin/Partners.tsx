@@ -56,11 +56,11 @@ export default function Partners() {
       <div className="stat-grid">
         <StatCard label={kind === 'supplier' ? t('adm.suppliers') : t('adm.customers')} value={num(rows.length, lang)}
           icon={kind === 'supplier' ? <Truck size={19} /> : <Users size={19} />} tone="brand" />
-        <StatCard label={t('adm.outstanding')} value={money(Math.abs(totals.ar || totals.ap), 'SAR', lang)}
+        <StatCard label={t('adm.outstanding')} value={money(Math.abs(totals.ar || totals.ap), 'YER', lang)}
           icon={<Wallet size={19} />} tone="bad" />
         <StatCard label={lang === 'ar' ? 'تجاوزوا حد الائتمان' : 'Over credit limit'} value={num(totals.overLimit, lang)}
           icon={<CreditCard size={19} />} tone="warn" />
-        <StatCard label={lang === 'ar' ? 'إجمالي حجم التعامل' : 'Total volume'} value={money(rows.reduce((s, r) => s + (r.volume || 0), 0), 'SAR', lang)}
+        <StatCard label={lang === 'ar' ? 'إجمالي حجم التعامل' : 'Total volume'} value={money(rows.reduce((s, r) => s + (r.volume || 0), 0), 'YER', lang)}
           icon={<TrendingUp size={19} />} tone="good" />
       </div>
 
@@ -115,18 +115,18 @@ export default function Partners() {
                       </td>
                       <td className="text-xs">{r.city ?? '—'}</td>
                       {kind === 'customer' && <>
-                        <td className="num text-end text-xs font-semibold">{money(r.volume ?? 0, 'SAR', lang)}</td>
+                        <td className="num text-end text-xs font-semibold">{money(r.volume ?? 0, 'YER', lang)}</td>
                         <td className="num text-end text-xs">{num(r.orders ?? 0, lang)}</td>
                       </>}
                       <td className="text-end">
                         <span className={`num font-bold ${r.balance > 0 ? 'text-red-500' : r.balance < 0 ? 'text-signal-600 dark:text-signal-400' : 'text-ink-400'}`}>
-                          {money(Math.abs(r.balance), 'SAR', lang)}
+                          {money(Math.abs(r.balance), 'YER', lang)}
                         </span>
                         {r.balance > 0 && <Badge tone="bad" className="ms-2">{lang === 'ar' ? 'عليه' : 'Dr'}</Badge>}
                         {r.balance < 0 && <Badge tone="good" className="ms-2">{lang === 'ar' ? 'له' : 'Cr'}</Badge>}
                       </td>
                       <td className="text-end">
-                        <span className={`num text-xs ${over ? 'font-bold text-red-500' : 'text-ink-500'}`}>{money(r.credit_limit, 'SAR', lang)}</span>
+                        <span className={`num text-xs ${over ? 'font-bold text-red-500' : 'text-ink-500'}`}>{money(r.credit_limit, 'YER', lang)}</span>
                       </td>
                       <td>
                         <div className="flex gap-1">
@@ -176,8 +176,8 @@ function SegmentsView() {
           <div key={g.tier} className="rounded-2xl border border-ink-100 p-4 dark:border-white/10">
             <Badge tone={tone[g.tier]}>{label[g.tier]?.[lang === 'ar' ? 0 : 1]}</Badge>
             <p className="num mt-2.5 text-2xl font-extrabold">{g.count}</p>
-            <p className="num text-[11px] text-ink-500">{money(g.revenue, 'SAR', lang)}</p>
-            <p className="num mt-1 text-[10px] text-ink-400">{lang === 'ar' ? 'متوسط' : 'avg'} {money(g.avgOrder, 'SAR', lang)}</p>
+            <p className="num text-[11px] text-ink-500">{money(g.revenue, 'YER', lang)}</p>
+            <p className="num mt-1 text-[10px] text-ink-400">{lang === 'ar' ? 'متوسط' : 'avg'} {money(g.avgOrder, 'YER', lang)}</p>
           </div>
         ))}
       </div>
@@ -197,7 +197,7 @@ function SegmentsView() {
                     <div><p className="text-xs font-semibold">{r.name}</p><p className="num text-[10px] text-ink-400">{r.phone}</p></div>
                   </div>
                 </td>
-                <td className="num text-end text-xs font-semibold">{money(r.spent, 'SAR', lang)}</td>
+                <td className="num text-end text-xs font-semibold">{money(r.spent, 'YER', lang)}</td>
                 <td className="num text-end text-xs">{r.orders}</td>
                 <td className="num text-end text-xs">
                   <Badge tone={r.days_idle > 75 ? 'bad' : r.days_idle > 45 ? 'warn' : 'good'}>{r.days_idle}</Badge>
@@ -293,7 +293,7 @@ function LedgerModal({ partner, onClose }: { partner: Row | null; onClose: () =>
     <Modal open={!!partner} onClose={onClose} title={`${t('acc.ledger')} — ${partner.name}`} size="lg">
       <div className="mb-5 grid grid-cols-3 gap-3">
         <Mini label={lang === 'ar' ? 'فواتير' : 'Invoices'} value={String(data.invoices.length)} />
-        <Mini label={t('adm.outstanding')} value={money(Math.abs(partner.balance), 'SAR', lang)} />
+        <Mini label={t('adm.outstanding')} value={money(Math.abs(partner.balance), 'YER', lang)} />
         <Mini label={lang === 'ar' ? 'دفعات' : 'Payments'} value={String(data.payments.length)} />
       </div>
       <div className="table-wrap max-h-[46vh] overflow-y-auto">
@@ -305,9 +305,9 @@ function LedgerModal({ partner, onClose }: { partner: Row | null; onClose: () =>
                 <td className="text-xs">{fmtDate(i.date, lang)}</td>
                 <td className="num text-xs">{i.order_no}</td>
                 <td><Badge tone={i.kind === 'sale' ? 'info' : 'neutral'}>{i.kind === 'sale' ? (lang === 'ar' ? 'بيع' : 'Sale') : (lang === 'ar' ? 'شراء' : 'Purchase')}</Badge></td>
-                <td className="num text-end text-xs font-semibold">{money(i.total, 'SAR', lang)}</td>
-                <td className="num text-end text-xs">{money(i.paid, 'SAR', lang)}</td>
-                <td className="num text-end text-xs font-bold text-red-500">{money(i.total - i.paid, 'SAR', lang)}</td>
+                <td className="num text-end text-xs font-semibold">{money(i.total, 'YER', lang)}</td>
+                <td className="num text-end text-xs">{money(i.paid, 'YER', lang)}</td>
+                <td className="num text-end text-xs font-bold text-red-500">{money(i.total - i.paid, 'YER', lang)}</td>
               </tr>
             ))}
           </tbody>
@@ -320,7 +320,7 @@ function LedgerModal({ partner, onClose }: { partner: Row | null; onClose: () =>
             {data.payments.slice(0, 20).map((p: any, i: number) => (
               <div key={i} className="flex items-center justify-between rounded-lg bg-ink-50 px-3 py-2 text-xs dark:bg-white/5">
                 <span className="num text-ink-500">{fmtDate(p.date, lang)} · {p.method}</span>
-                <span className="num font-bold text-signal-600 dark:text-signal-400">{money(p.amount, 'SAR', lang)}</span>
+                <span className="num font-bold text-signal-600 dark:text-signal-400">{money(p.amount, 'YER', lang)}</span>
               </div>
             ))}
           </div>
@@ -347,7 +347,7 @@ function PaymentModal({ partner, onClose, onDone }: { partner: Row | null; onClo
         direction: partner.balance > 0 ? 'in' : 'out',
         amount: amt, method: method as any, reference: ref || undefined, user_id: user?.id ?? null,
       });
-      onDone(`${partner.name}: ${money(amt, 'SAR', lang)}`);
+      onDone(`${partner.name}: ${money(amt, 'YER', lang)}`);
       onClose(); setAmount(''); setRef('');
     } catch (e: any) { onDone(String(e.message ?? e)); }
   };
@@ -358,9 +358,9 @@ function PaymentModal({ partner, onClose, onDone }: { partner: Row | null; onClo
       <div className="space-y-4">
         <div className="rounded-xl bg-ink-50 p-4 text-center dark:bg-white/5">
           <p className="text-xs text-ink-500">{t('adm.outstanding')}</p>
-          <p className="num text-2xl font-extrabold">{money(Math.abs(partner?.balance ?? 0), 'SAR', lang)}</p>
+          <p className="num text-2xl font-extrabold">{money(Math.abs(partner?.balance ?? 0), 'YER', lang)}</p>
           {partner?.credit_limit > 0 && (
-            <p className="mt-1 text-[11px] text-ink-400">{t('adm.creditLimit')}: {money(partner.credit_limit, 'SAR', lang)}</p>
+            <p className="mt-1 text-[11px] text-ink-400">{t('adm.creditLimit')}: {money(partner.credit_limit, 'YER', lang)}</p>
           )}
         </div>
         <Field label={t('acc.amount')} required>

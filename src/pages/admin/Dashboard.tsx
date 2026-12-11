@@ -90,24 +90,24 @@ export default function Dashboard() {
 
       {/* ------------------------------------------------------------ KPIs */}
       <div className="stat-grid">
-        <StatCard label={t('dash.revenue')} value={money(k.revenue, 'SAR', lang)} tone="brand"
+        <StatCard label={t('dash.revenue')} value={money(k.revenue, 'YER', lang)} tone="brand"
           icon={<Wallet size={19} />} delta={k.marginPct} sub={t('acc.gross')} />
         <StatCard label={t('dash.orders')} value={num(k.orders, lang)} tone="info"
           icon={<ShoppingBag size={19} />} sub={`${k.customers} ${lang === 'ar' ? 'عميل' : 'customers'}`} />
-        <StatCard label={t('dash.ar')} value={money(k.arBalance, 'SAR', lang)} tone="bad"
+        <StatCard label={t('dash.ar')} value={money(k.arBalance, 'YER', lang)} tone="bad"
           icon={<HandCoins size={19} />} sub={`${overdue.length} ${lang === 'ar' ? 'متأخرة' : 'overdue'}`} />
-        <StatCard label={t('dash.cash')} value={money(k.cashPosition, 'SAR', lang)} tone="good"
-          icon={<Landmark size={19} />} sub={t('dash.ap') + ': ' + money(k.apBalance, 'SAR', lang)} />
+        <StatCard label={t('dash.cash')} value={money(k.cashPosition, 'YER', lang)} tone="good"
+          icon={<Landmark size={19} />} sub={t('dash.ap') + ': ' + money(k.apBalance, 'YER', lang)} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t('dash.inventory')} value={money(k.inventoryValue, 'SAR', lang)} tone="warn"
+        <StatCard label={t('dash.inventory')} value={money(k.inventoryValue, 'YER', lang)} tone="warn"
           icon={<Boxes size={19} />} sub={`${k.lowStockCount} ${lang === 'ar' ? 'تحت الحد' : 'below min'}`} />
         <StatCard label={t('dash.openTickets')} value={num(k.openTickets, lang)} tone="ai"
-          icon={<Wrench size={19} />} sub={money(wb.revenue, 'SAR', lang)} />
-        <StatCard label={t('adm.purchases')} value={money(k.purchaseTotal, 'SAR', lang)} tone="info"
-          icon={<Receipt size={19} />} sub={money(k.payables, 'SAR', lang)} />
-        <StatCard label={t('dash.profit')} value={money(k.grossProfit - k.vat, 'SAR', lang)} tone="good"
+          icon={<Wrench size={19} />} sub={money(wb.revenue, 'YER', lang)} />
+        <StatCard label={t('adm.purchases')} value={money(k.purchaseTotal, 'YER', lang)} tone="info"
+          icon={<Receipt size={19} />} sub={money(k.payables, 'YER', lang)} />
+        <StatCard label={t('dash.profit')} value={money(k.grossProfit - k.vat, 'YER', lang)} tone="good"
           icon={<TrendingUp size={19} />} delta={k.marginPct} />
       </div>
 
@@ -234,7 +234,7 @@ export default function Dashboard() {
                     <td className="num text-xs font-semibold">{r.order_no}</td>
                     <td className="max-w-[160px] truncate text-xs">{r.customer ?? '—'}</td>
                     <td><StatusPill status={r.status} lang={lang} /></td>
-                    <td className="num text-end font-bold">{money(r.total, 'SAR', lang)}</td>
+                    <td className="num text-end font-bold">{money(r.total, 'YER', lang)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -277,7 +277,7 @@ export default function Dashboard() {
                       <p className="truncate text-xs font-bold">{o.name}</p>
                       <p className="num text-[10px] text-ink-400">{o.order_no} · {o.age}{lang === 'ar' ? ' يوم' : 'd'}</p>
                     </div>
-                    <p className="num shrink-0 text-xs font-extrabold text-red-500">{money(o.due, 'SAR', lang)}</p>
+                    <p className="num shrink-0 text-xs font-extrabold text-red-500">{money(o.due, 'YER', lang)}</p>
                   </div>
                 ))}
               </div>

@@ -45,9 +45,9 @@ export default function PaymentsPage() {
   return (
     <div className="space-y-5">
       <div className="stat-grid">
-        <StatCard label={lang === 'ar' ? 'سندات القبض' : 'Receipts'} value={money(sumIn, 'SAR', lang)} icon={<ArrowDownLeft size={19} />} tone="good" sub={`${rows.filter((r) => r.direction === 'in').length}`} />
-        <StatCard label={lang === 'ar' ? 'سندات الصرف' : 'Payments'} value={money(sumOut, 'SAR', lang)} icon={<ArrowUpRight size={19} />} tone="bad" sub={`${rows.filter((r) => r.direction === 'out').length}`} />
-        <StatCard label={lang === 'ar' ? 'صافي التدفق' : 'Net cash flow'} value={money(sumIn - sumOut, 'SAR', lang)} icon={<Receipt size={19} />} tone="brand" />
+        <StatCard label={lang === 'ar' ? 'سندات القبض' : 'Receipts'} value={money(sumIn, 'YER', lang)} icon={<ArrowDownLeft size={19} />} tone="good" sub={`${rows.filter((r) => r.direction === 'in').length}`} />
+        <StatCard label={lang === 'ar' ? 'سندات الصرف' : 'Payments'} value={money(sumOut, 'YER', lang)} icon={<ArrowUpRight size={19} />} tone="bad" sub={`${rows.filter((r) => r.direction === 'out').length}`} />
+        <StatCard label={lang === 'ar' ? 'صافي التدفق' : 'Net cash flow'} value={money(sumIn - sumOut, 'YER', lang)} icon={<Receipt size={19} />} tone="brand" />
         <StatCard label={lang === 'ar' ? 'عدد السندات' : 'Documents'} value={num(rows.length, lang)} tone="info" />
       </div>
 
@@ -76,7 +76,7 @@ export default function PaymentsPage() {
             {byMethod.map((m) => (
               <div key={m.method} className="flex items-center justify-between rounded-xl bg-ink-50 px-3.5 py-2.5 dark:bg-white/5">
                 <span className="text-xs font-semibold">{t(`acc.${m.method}`) ?? m.method}</span>
-                <span className="num text-xs font-bold">{money(m.v, 'SAR', lang)}</span>
+                <span className="num text-xs font-bold">{money(m.v, 'YER', lang)}</span>
               </div>
             ))}
           </div>
@@ -120,7 +120,7 @@ export default function PaymentsPage() {
                     <td className="num text-xs">{p.sales_ref ?? p.po_ref ?? '—'}</td>
                     <td><Badge tone={p.method === 'cash' ? 'warn' : 'info'}>{t(`acc.${p.method}`) ?? p.method}</Badge></td>
                     <td className={`num text-end text-xs font-bold ${p.direction === 'in' ? 'text-signal-600 dark:text-signal-400' : 'text-red-500'}`}>
-                      {p.direction === 'in' ? '+' : '−'}{money(p.amount, 'SAR', lang)}
+                      {p.direction === 'in' ? '+' : '−'}{money(p.amount, 'YER', lang)}
                     </td>
                   </tr>
                 ))}
@@ -154,7 +154,7 @@ function PaymentModal({ open, defaultDir, onClose, onDone }: { open: boolean; de
     if (a <= 0) { onDone(lang === 'ar' ? 'قيمة غير صالحة' : 'Invalid amount'); return; }
     try {
       recordPayment({ partner_id: Number(partner), direction: dir, amount: a, method: method as any, reference: ref || undefined, user_id: user?.id ?? null });
-      onDone(`${money(a, 'SAR', lang)}`); onClose(); setAmount(''); setRef('');
+      onDone(`${money(a, 'YER', lang)}`); onClose(); setAmount(''); setRef('');
     } catch (e: any) { onDone(String(e.message ?? e)); }
   };
 
@@ -171,7 +171,7 @@ function PaymentModal({ open, defaultDir, onClose, onDone }: { open: boolean; de
         <Field label={dir === 'in' ? t('adm.customer') : t('adm.suppliers')} required>
           <Select value={partner} onChange={(e) => setPartner(e.target.value ? +e.target.value : '')}>
             <option value="">—</option>
-            {partners.map((p) => <option key={p.id} value={p.id}>{p.name} · {money(Math.abs(p.balance), 'SAR', lang)}</option>)}
+            {partners.map((p) => <option key={p.id} value={p.id}>{p.name} · {money(Math.abs(p.balance), 'YER', lang)}</option>)}
           </Select>
         </Field>
         <Field label={t('acc.amount')} required>

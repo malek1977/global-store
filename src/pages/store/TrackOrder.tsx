@@ -74,14 +74,14 @@ export default function TrackOrder() {
                   {orderItems.map((i) => (
                     <div key={i.id} className="flex justify-between text-sm">
                       <span className="truncate text-ink-600 dark:text-ink-300">{lang === 'ar' ? i.name_ar : i.name_en} × {i.qty}</span>
-                      <span className="num shrink-0 font-semibold">{money(i.line_total, 'SAR', lang)}</span>
+                      <span className="num shrink-0 font-semibold">{money(i.line_total, 'YER', lang)}</span>
                     </div>
                   ))}
                 </div>
                 <div className="divider" />
                 <div className="flex items-center justify-between">
                   <span className="font-bold">{t('cart.total')}</span>
-                  <span className="num text-lg font-extrabold text-brand-600 dark:text-brand-400">{money(order[0].total, 'SAR', lang)}</span>
+                  <span className="num text-lg font-extrabold text-brand-600 dark:text-brand-400">{money(order[0].total, 'YER', lang)}</span>
                 </div>
                 <div className="mt-4 flex items-center gap-2 text-xs text-ink-500">
                   <Clock size={13} />
@@ -113,7 +113,7 @@ export default function TrackOrder() {
                       </div>
                       <div className="rounded-xl bg-ink-50 p-3 dark:bg-white/5">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">{t('repair.cost')}</p>
-                        <p className="num mt-1 text-sm font-extrabold">{Number(tk.final_cost) > 0 ? money(tk.final_cost, 'SAR', lang) : '—'}</p>
+                        <p className="num mt-1 text-sm font-extrabold">{Number(tk.final_cost) > 0 ? money(tk.final_cost, 'YER', lang) : '—'}</p>
                       </div>
                       <div className="rounded-xl bg-ink-50 p-3 dark:bg-white/5">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">{t('repair.warranty')}</p>

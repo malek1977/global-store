@@ -41,7 +41,7 @@ export default function StoreLayout() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 text-[11px] font-semibold sm:px-6">
           <p className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-400" />
-            {lang === 'ar' ? 'شحن مجاني للطلبات فوق 2000 ر.س داخل الرياض' : 'Free shipping over 2,000 SAR in Riyadh'}
+            {lang === 'ar' ? '??? ????? ??????? ??? 2000 ?.? ???? ?????' : "Free shipping over 2,000 YER in Sana'a"}
           </p>
           <div className="hidden items-center gap-4 sm:flex">
             <a href={`tel:${co.phone ?? ''}`} className="flex items-center gap-1.5 hover:text-brand-300">
@@ -250,7 +250,7 @@ export default function StoreLayout() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm font-semibold">{lang === 'ar' ? i.name : i.nameEn}</p>
-                        <p className="num mt-0.5 text-xs text-ink-500">{money(i.price, 'SAR', lang)}</p>
+                        <p className="num mt-0.5 text-xs text-ink-500">{money(i.price, 'YER', lang)}</p>
                         <div className="mt-2 flex items-center gap-2">
                           <div className="flex items-center rounded-lg border border-ink-200 dark:border-white/12">
                             <button onClick={() => cart.setQty(i.product_id, i.qty - 1)} className="px-2 py-1 text-ink-500 hover:text-brand-600"><Minus size={13} /></button>
@@ -261,17 +261,17 @@ export default function StoreLayout() {
                           <button onClick={() => cart.remove(i.product_id)} className="text-ink-400 transition hover:text-red-500"><Trash2 size={14} /></button>
                         </div>
                       </div>
-                      <p className="num shrink-0 text-sm font-bold">{money(i.price * i.qty, 'SAR', lang)}</p>
+                      <p className="num shrink-0 text-sm font-bold">{money(i.price * i.qty, 'YER', lang)}</p>
                     </div>
                   ))}
                 </div>
 
                 <div className="sticky bottom-0 space-y-2.5 border-t border-ink-100 bg-white/95 p-5 backdrop-blur dark:border-white/10 dark:bg-ink-900/95">
-                  <Row label={t('cart.subtotal')} value={money(cart.subtotal, 'SAR', lang)} />
-                  <Row label={t('cart.vat')} value={money(cart.vat, 'SAR', lang)} />
+                  <Row label={t('cart.subtotal')} value={money(cart.subtotal, 'YER', lang)} />
+                  <Row label={t('cart.vat')} value={money(cart.vat, 'YER', lang)} />
                   <Row label={t('cart.shipping')} value={t('cart.free')} tone="good" />
                   <div className="divider !my-3" />
-                  <Row label={t('cart.total')} value={money(cart.total, 'SAR', lang)} big />
+                  <Row label={t('cart.total')} value={money(cart.total, 'YER', lang)} big />
                   <Button size="lg" className="w-full" icon={<ArrowRight size={17} style={isRTL ? { transform: 'scaleX(-1)' } : undefined} />}
                     onClick={() => { cart.setOpen(false); nav('/checkout'); }}>
                     {t('cart.checkout')}

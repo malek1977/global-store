@@ -40,7 +40,7 @@ export default function CartPage() {
                 <Link to={`/product/${i.product_id}`} className="text-sm font-bold leading-snug hover:text-brand-600">
                   {lang === 'ar' ? i.name : i.nameEn}
                 </Link>
-                <p className="num mt-1 text-xs text-ink-500">{money(i.price, 'SAR', lang)}</p>
+                <p className="num mt-1 text-xs text-ink-500">{money(i.price, 'YER', lang)}</p>
                 {i.max > 0 && <p className="num mt-0.5 text-[10px] text-ink-400">{i.max} {lang === 'ar' ? 'متوفر' : 'available'}</p>}
 
                 <div className="mt-3 flex items-center gap-3">
@@ -55,7 +55,7 @@ export default function CartPage() {
                   </button>
                 </div>
               </div>
-              <p className="num shrink-0 self-start text-base font-extrabold">{money(i.price * i.qty, 'SAR', lang)}</p>
+              <p className="num shrink-0 self-start text-base font-extrabold">{money(i.price * i.qty, 'YER', lang)}</p>
             </div>
           ))}
           <div className="flex justify-between p-4 sm:p-5">
@@ -68,11 +68,11 @@ export default function CartPage() {
           <div className="surface p-5">
             <h2 className="mb-4 font-bold">{t('cart.total')}</h2>
             <dl className="space-y-3 text-sm">
-              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.subtotal')}</dt><dd className="num font-semibold">{money(cart.subtotal, 'SAR', lang)}</dd></div>
-              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.vat')}</dt><dd className="num font-semibold">{money(cart.vat, 'SAR', lang)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.subtotal')}</dt><dd className="num font-semibold">{money(cart.subtotal, 'YER', lang)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink-500">{t('cart.vat')}</dt><dd className="num font-semibold">{money(cart.vat, 'YER', lang)}</dd></div>
               <div className="flex justify-between"><dt className="text-ink-500">{t('cart.shipping')}</dt><dd className="font-bold text-signal-600 dark:text-signal-400">{t('cart.free')}</dd></div>
               <div className="divider !my-2" />
-              <div className="flex items-baseline justify-between"><dt className="font-bold">{t('cart.total')}</dt><dd className="num text-xl font-extrabold text-brand-600 dark:text-brand-400">{money(cart.total, 'SAR', lang)}</dd></div>
+              <div className="flex items-baseline justify-between"><dt className="font-bold">{t('cart.total')}</dt><dd className="num text-xl font-extrabold text-brand-600 dark:text-brand-400">{money(cart.total, 'YER', lang)}</dd></div>
             </dl>
 
             <Button size="lg" className="mt-5 w-full" onClick={() => nav('/checkout')}>{t('cart.checkout')}</Button>

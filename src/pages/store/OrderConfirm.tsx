@@ -80,19 +80,19 @@ export default function OrderConfirm() {
               <div key={i.id} className="flex items-center justify-between gap-3 p-3.5 text-sm">
                 <div className="min-w-0">
                   <p className="truncate font-semibold">{lang === 'ar' ? i.name_ar : i.name_en}</p>
-                  <p className="num text-[11px] text-ink-400">{i.sku} · {i.qty} × {money(i.unit_price, 'SAR', lang)}</p>
+                  <p className="num text-[11px] text-ink-400">{i.sku} · {i.qty} × {money(i.unit_price, 'YER', lang)}</p>
                 </div>
-                <p className="num shrink-0 font-bold">{money(i.line_total, 'SAR', lang)}</p>
+                <p className="num shrink-0 font-bold">{money(i.line_total, 'YER', lang)}</p>
               </div>
             ))}
           </div>
 
           <dl className="mt-5 space-y-2 text-sm">
-            <div className="flex justify-between"><dt className="text-ink-500">{t('cart.subtotal')}</dt><dd className="num font-semibold">{money(order.subtotal, 'SAR', lang)}</dd></div>
-            <div className="flex justify-between"><dt className="text-ink-500">{t('cart.vat')} 15%</dt><dd className="num font-semibold">{money(order.vat_amount, 'SAR', lang)}</dd></div>
+            <div className="flex justify-between"><dt className="text-ink-500">{t('cart.subtotal')}</dt><dd className="num font-semibold">{money(order.subtotal, 'YER', lang)}</dd></div>
+            <div className="flex justify-between"><dt className="text-ink-500">{t('cart.vat')} 15%</dt><dd className="num font-semibold">{money(order.vat_amount, 'YER', lang)}</dd></div>
             <div className="flex items-baseline justify-between border-t border-ink-100 pt-2.5 dark:border-white/10">
               <dt className="font-bold">{t('cart.total')}</dt>
-              <dd className="num text-lg font-extrabold text-brand-600 dark:text-brand-400">{money(order.total, 'SAR', lang)}</dd>
+              <dd className="num text-lg font-extrabold text-brand-600 dark:text-brand-400">{money(order.total, 'YER', lang)}</dd>
             </div>
           </dl>
 

@@ -58,10 +58,10 @@ export default function Invoices() {
   return (
     <div className="space-y-5">
       <div className="stat-grid">
-        <StatCard label={t('acc.sales')} value={money(totals.value, 'SAR', lang)} icon={<FileText size={19} />} tone="brand" sub={`${totals.count} ${lang === 'ar' ? 'فاتورة' : 'invoices'}`} />
-        <StatCard label={lang === 'ar' ? 'ضريبة محصّلة' : 'VAT collected'} value={money(totals.vat, 'SAR', lang)} tone="info" />
-        <StatCard label={lang === 'ar' ? 'مبالغ غير محصّلة' : 'Outstanding'} value={money(totals.due, 'SAR', lang)} tone="bad" />
-        <StatCard label={lang === 'ar' ? 'متوسط الفاتورة' : 'Avg invoice'} value={money(totals.count ? totals.value / totals.count : 0, 'SAR', lang)} tone="good" />
+        <StatCard label={t('acc.sales')} value={money(totals.value, 'YER', lang)} icon={<FileText size={19} />} tone="brand" sub={`${totals.count} ${lang === 'ar' ? 'فاتورة' : 'invoices'}`} />
+        <StatCard label={lang === 'ar' ? 'ضريبة محصّلة' : 'VAT collected'} value={money(totals.vat, 'YER', lang)} tone="info" />
+        <StatCard label={lang === 'ar' ? 'مبالغ غير محصّلة' : 'Outstanding'} value={money(totals.due, 'YER', lang)} tone="bad" />
+        <StatCard label={lang === 'ar' ? 'متوسط الفاتورة' : 'Avg invoice'} value={money(totals.count ? totals.value / totals.count : 0, 'YER', lang)} tone="good" />
       </div>
 
       <Card>
@@ -102,10 +102,10 @@ export default function Invoices() {
                         {o.channel === 'wholesale' ? (lang === 'ar' ? 'جملة' : 'Wholesale') : o.channel === 'online' ? (lang === 'ar' ? 'أونلاين' : 'Online') : (lang === 'ar' ? 'تجزئة' : 'Retail')}
                       </Badge>
                     </td>
-                    <td className="num text-end text-xs font-bold">{money(o.total, 'SAR', lang)}</td>
-                    <td className="num text-end text-xs text-ink-500">{money(o.vat_amount, 'SAR', lang)}</td>
+                    <td className="num text-end text-xs font-bold">{money(o.total, 'YER', lang)}</td>
+                    <td className="num text-end text-xs text-ink-500">{money(o.vat_amount, 'YER', lang)}</td>
                     <td className="num text-end text-xs">
-                      <span className={o.total - o.paid > 0.5 ? 'text-red-500 font-bold' : 'text-signal-600 dark:text-signal-400'}>{money(o.paid, 'SAR', lang)}</span>
+                      <span className={o.total - o.paid > 0.5 ? 'text-red-500 font-bold' : 'text-signal-600 dark:text-signal-400'}>{money(o.paid, 'YER', lang)}</span>
                     </td>
                     <td><StatusPill status={o.status === 'received' ? 'delivered' : o.status} lang={lang} /></td>
                     <td className="no-print">
@@ -202,8 +202,8 @@ function InvoiceModal({ order, isSales, co, onClose }: { order: Row | null; isSa
                 <td className="num text-xs">{i.sku}</td>
                 <td className="text-xs font-semibold">{lang === 'ar' ? i.name_ar : i.name_en}</td>
                 <td className="num text-end text-xs">{num(i.qty, lang)}</td>
-                <td className="num text-end text-xs">{money(i[priceKey], 'SAR', lang)}</td>
-                <td className="num text-end text-xs font-bold">{money(i.line_total, 'SAR', lang)}</td>
+                <td className="num text-end text-xs">{money(i[priceKey], 'YER', lang)}</td>
+                <td className="num text-end text-xs font-bold">{money(i.line_total, 'YER', lang)}</td>
               </tr>
             ))}
           </tbody>
@@ -211,14 +211,14 @@ function InvoiceModal({ order, isSales, co, onClose }: { order: Row | null; isSa
       </div>
 
       <div className="mt-5 ms-auto max-w-xs space-y-2 text-sm">
-        <div className="flex justify-between"><span className="text-ink-500">{t('cart.subtotal')}</span><span className="num font-semibold">{money(order.subtotal, 'SAR', lang)}</span></div>
-        <div className="flex justify-between"><span className="text-ink-500">{t('acc.vat')} 15%</span><span className="num font-semibold">{money(order.vat_amount, 'SAR', lang)}</span></div>
+        <div className="flex justify-between"><span className="text-ink-500">{t('cart.subtotal')}</span><span className="num font-semibold">{money(order.subtotal, 'YER', lang)}</span></div>
+        <div className="flex justify-between"><span className="text-ink-500">{t('acc.vat')} 15%</span><span className="num font-semibold">{money(order.vat_amount, 'YER', lang)}</span></div>
         <div className="flex justify-between border-t border-ink-100 pt-2 dark:border-white/10">
-          <span className="font-bold">{t('c.total')}</span><span className="num text-lg font-extrabold text-brand-600 dark:text-brand-400">{money(order.total, 'SAR', lang)}</span>
+          <span className="font-bold">{t('c.total')}</span><span className="num text-lg font-extrabold text-brand-600 dark:text-brand-400">{money(order.total, 'YER', lang)}</span>
         </div>
-        <div className="flex justify-between"><span className="text-ink-500">{lang === 'ar' ? 'المدفوع' : 'Paid'}</span><span className="num">{money(order.paid, 'SAR', lang)}</span></div>
+        <div className="flex justify-between"><span className="text-ink-500">{lang === 'ar' ? 'المدفوع' : 'Paid'}</span><span className="num">{money(order.paid, 'YER', lang)}</span></div>
         <div className="flex justify-between"><span className="text-ink-500">{lang === 'ar' ? 'المتبقي' : 'Due'}</span>
-          <span className={`num font-bold ${order.total - order.paid > 0.5 ? 'text-red-500' : 'text-signal-600 dark:text-signal-400'}`}>{money(order.total - order.paid, 'SAR', lang)}</span>
+          <span className={`num font-bold ${order.total - order.paid > 0.5 ? 'text-red-500' : 'text-signal-600 dark:text-signal-400'}`}>{money(order.total - order.paid, 'YER', lang)}</span>
         </div>
       </div>
     </Modal>

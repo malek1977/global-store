@@ -164,32 +164,32 @@ const PRODUCTS: P[] = [
 
 const PARTNERS: [string, string, string, string, string, number, number, number][] = [
   // code, name, kind, phone, city, creditLimit, openingBalance, terms
-  ['C-1001', 'مؤسسة النور للتجارة', 'customer', '0555100101', 'الرياض', 50000, 0, 30],
-  ['C-1002', 'شركة الأفق للاتصالات', 'customer', '0555100102', 'جدة', 120000, 18500, 45],
-  ['C-1003', 'متجر فون تك', 'customer', '0555100103', 'الدمام', 25000, 0, 14],
-  ['C-1004', 'مؤسسة الرواد التجارية', 'customer', '0555100104', 'الخبر', 80000, 0, 30],
-  ['C-1005', 'أبو خالد للتجارة', 'customer', '0555100105', 'مكة', 15000, 3200, 0],
-  ['C-1006', 'مركز بلس الكترونيات', 'customer', '0555100106', 'المدينة', 35000, 0, 21],
-  ['C-1007', 'شركة الوصلات الحديثة', 'customer', '0555100107', 'الدمام', 200000, 42000, 60],
-  ['C-1008', 'متجر أونلاين', 'customer', '0555100108', 'الرياض', 10000, 0, 0],
-  ['C-1009', 'مؤسسة التقوى', 'customer', '0555100109', 'بريدة', 60000, 0, 30],
-  ['C-1010', 'متجر الجوال الحديث', 'customer', '0555100110', 'تبوك', 30000, 8900, 21],
-  ['C-1011', 'عميل نقدي — محل الحي', 'customer', '0555100111', 'الرياض', 5000, 0, 0],
-  ['C-1012', 'شركة الإمداد كدا', 'customer', '0555100112', 'جدة', 95000, 0, 30],
-  ['S-2001', 'شركة التوزيع العالمية', 'supplier', '0544100201', 'الرياض', 0, -38000, 30],
-  ['S-2002', 'مؤسسة الإمداد كلس', 'supplier', '0544100202', 'دبي', 0, -22000, 45],
-  ['S-2003', 'وكيل سامسونج السعودية', 'supplier', '0544100203', 'الرياض', 0, -19100, 60],
-  ['S-2004', 'مستورد الجوالات المستعملة', 'supplier', '0544100204', 'جدة', 0, -12000, 15],
-  ['S-2005', 'مورّد قطع الغيار الأصلي', 'supplier', '0544100205', 'الخبر', 0, -6000, 30],
+  ['C-1001', '????? ????? ?????', 'customer', '771000101', '?????', 50000, 0, 30],
+  ['C-1002', '??? ????? ???', 'customer', '772000102', '??', 120000, 18500, 45],
+  ['C-1003', '??? ??', 'customer', '773000103', '?????', 25000, 0, 14],
+  ['C-1004', '??? ?? ??', 'customer', '774000104', '??', 80000, 0, 30],
+  ['C-1005', '????? ?? ??', 'customer', '775000105', '??', 15000, 3200, 0],
+  ['C-1006', '??? ??? ?????', 'customer', '776000106', '??', 35000, 0, 21],
+  ['C-1007', '????? ?? ???', 'customer', '777000107', '?????', 200000, 42000, 60],
+  ['C-1008', '??? ??', 'customer', '778000108', '???', 10000, 0, 0],
+  ['C-1009', '????? ????? ??', 'customer', '770000109', '?????', 60000, 0, 30],
+  ['C-1010', '??? ????? ????? ??', 'customer', '771000110', '??', 30000, 8900, 21],
+  ['C-1011', '??? ??? ? ?? ?????', 'customer', '772000111', '?????', 5000, 0, 0],
+  ['C-1012', '??? ????? ??', 'customer', '773000112', '??', 95000, 0, 30],
+  ['S-2001', '????? ?? ???', 'supplier', '734100201', '?????', 0, -38000, 30],
+  ['S-2002', '??? ??? ??', 'supplier', '735100202', '??', 0, -22000, 45],
+  ['S-2003', '??? ????? ?????', 'supplier', '736100203', '?????', 0, -19100, 60],
+  ['S-2004', '??? ?????? ???', 'supplier', '737100204', '??', 0, -12000, 15],
+  ['S-2005', '??? ?? ?? ?????', 'supplier', '738100205', '??', 0, -6000, 30],
 ];
 
 const USERS: [string, string, string, string, number][] = [
-  ['admin', 'مالك النظام', 'admin', 'admin@globalstore.sa', 1],
-  ['accountant', 'منى الحربي', 'accountant', 'accounts@globalstore.sa', 1],
-  ['manager', 'أحمد الشمري', 'manager', 'ops@globalstore.sa', 1],
-  ['tech1', 'فهد العتيبي', 'technician', 'tech1@globalstore.sa', 2],
-  ['sales1', 'سارة القحطاني', 'sales', 'sales@globalstore.sa', 1],
-  ['viewer', 'مشاهد', 'viewer', 'viewer@globalstore.sa', 1],
+  ['admin', '??? ?????', 'admin', 'admin@globalstore.ye', 1],
+  ['accountant', '??? ?????', 'accountant', 'accounts@globalstore.ye', 1],
+  ['manager', '??? ??', 'manager', 'ops@globalstore.ye', 1],
+  ['tech1', '??? ??', 'technician', 'tech1@globalstore.ye', 2],
+  ['sales1', '??? ??', 'sales', 'sales@globalstore.ye', 1],
+  ['viewer', '??? ?????', 'viewer', 'viewer@globalstore.ye', 1],
 ];
 
 const DEV_PASSWORD = 'Global@2025';
@@ -219,9 +219,9 @@ export async function buildSeed(db: any): Promise<void> {
   db.run(
     `INSERT INTO company (id,name_ar,name_en,tagline_ar,tagline_en,vat_number,cr_number,address_ar,address_en,phone,email,currency,vat_rate,fiscal_start)
      VALUES (1,'جلوبال ستور','Global Store','الجوالات وإكسسوارات — جملة وتجزئة وصيانة','Phones & Accessories — Wholesale, Retail & Repair','310123456700003','1010123456',
-             'طريق الملك فهد، حي العليا، الرياض','King Fahd Rd, Al Olaya, Riyadh','+966 55 510 0000','info@globalstore.sa','SAR',0.15,'01-01')`,
+             'طريق الملك فهد، حي العليا، الرياض','King Fahd Rd, Al Olaya, Sana'a','+967 77 510 0000','info@globalstore.ye','YER',0.15,'01-01')`,
   );
-  db.run(`INSERT INTO app_meta (key,value) VALUES ('version','1.0.0'),('seeded_at',datetime('now')),('base_currency','SAR')`);
+  db.run(`INSERT INTO app_meta (key,value) VALUES ('version','1.0.0'),('seeded_at',datetime('now')),('base_currency','YER')`);
 
   /* fiscal years */
   const y0 = new Date().getFullYear();
@@ -232,19 +232,19 @@ export async function buildSeed(db: any): Promise<void> {
 
   /* branches + warehouses */
   const branches = [
-    ['HQ', 'المعرض الرئيسي — الرياض', 'Main Showroom — Riyadh', 'retail', 'الرياض'],
-    ['JED', 'فرع جدة', 'Jeddah Branch', 'retail', 'جدة'],
+    ['HQ', '?????? ??????? ? ?????', "Main Showroom ? Sana'a", 'retail', '?????'],
+    ['JED', 'فرع جدة', 'Aden Branch', 'retail', 'جدة'],
     ['WH', 'مستودع الجملة', 'Wholesale Warehouse', 'wholesale', 'الرياض'],
     ['RP', 'مركز الصيانة', 'Service Center', 'repair', 'الرياض'],
   ];
   branches.forEach((b, i) =>
     db.run(`INSERT INTO branches (code,name_ar,name_en,kind,city,phone,address,is_active) VALUES (?,?,?,?,?,?,?,1)`,
-      [b[0], b[1], b[2], b[3], b[4], '+966 55 510 00' + i, b[1]]),
+      [b[0], b[1], b[2], b[3], b[4], '+967 77 510 00' + i, b[1]]),
   );
   const warehouses = [
     ['WH-MAIN', 'المستودع الرئيسي', 'Main Warehouse', 'main', 'الرياض'],
     ['WH-SHOW', 'مخزن المعرض', 'Showroom Stock', 'branch', 'الرياض'],
-    ['WH-JED', 'مخزن جدة', 'Jeddah Stock', 'branch', 'جدة'],
+    ['WH-JED', 'مخزن جدة', 'Aden Stock', 'branch', 'جدة'],
     ['WH-RPR', 'مخزن قطع الغيار', 'Repair Parts Store', 'repair', 'الرياض'],
   ];
   warehouses.forEach((w) =>
@@ -293,7 +293,7 @@ export async function buildSeed(db: any): Promise<void> {
     db.run(
       `INSERT INTO users (username,full_name,email,phone,role,branch_id,pass_hash,pass_salt,status,mfa_enabled,last_login_at)
        VALUES (?,?,?,?,?,?,?,?,'active',?,?)`,
-      [username, full, email, '0555' + ri(100000, 999999), role, branch, h, salt, username === 'admin' ? 1 : 0,
+      [username, full, email, '77' + ri(1000000, 9999999), role, branch, h, salt, username === 'admin' ? 1 : 0,
        iso(daysAgo(ri(0, 3)))],
     );
   }

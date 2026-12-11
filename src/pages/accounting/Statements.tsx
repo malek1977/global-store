@@ -131,7 +131,7 @@ export default function Statements() {
             <div className="rounded-xl bg-ink-900 p-4 text-white dark:bg-white/10 dark:text-ink-900">
               <div className="flex items-baseline justify-between">
                 <p className="text-sm font-bold">{t('acc.net')}</p>
-                <p className="num text-2xl font-extrabold">{money(pl.netProfit, 'SAR', lang)}</p>
+                <p className="num text-2xl font-extrabold">{money(pl.netProfit, 'YER', lang)}</p>
               </div>
               <Progress value={Math.min(100, Math.max(0, pl.netMarginPct + 10))} tone="good" />
               <p className="num mt-1.5 text-[11px] opacity-80">{lang === 'ar' ? 'هامش صافي' : 'Net margin'}: {pl.netMarginPct}%</p>
@@ -160,9 +160,9 @@ export default function Statements() {
 
         {tab === 'vat' && (
           <div className="grid gap-4 sm:grid-cols-3">
-            <Box l={t('acc.outputVat')} v={money(vat.outputVat, 'SAR', lang)} tone="bad" />
-            <Box l={t('acc.inputVat')} v={money(vat.inputVat, 'SAR', lang)} tone="good" />
-            <Box l={t('acc.netVat')} v={money(Math.abs(vat.netPayable), 'SAR', lang)} tone="brand" sub={vat.direction} />
+            <Box l={t('acc.outputVat')} v={money(vat.outputVat, 'YER', lang)} tone="bad" />
+            <Box l={t('acc.inputVat')} v={money(vat.inputVat, 'YER', lang)} tone="good" />
+            <Box l={t('acc.netVat')} v={money(Math.abs(vat.netPayable), 'YER', lang)} tone="brand" sub={vat.direction} />
           </div>
         )}
 
@@ -183,8 +183,8 @@ export default function Statements() {
               </tbody>
               <tfoot className="bg-ink-50 font-bold dark:bg-white/5">
                 <tr><td colSpan={2} className="px-4 py-3">{t('c.total')}</td>
-                  <td className="num px-4 py-3 text-end">{money(tb.totalDebit, 'SAR', lang)}</td>
-                  <td className="num px-4 py-3 text-end">{money(tb.totalCredit, 'SAR', lang)}</td>
+                  <td className="num px-4 py-3 text-end">{money(tb.totalDebit, 'YER', lang)}</td>
+                  <td className="num px-4 py-3 text-end">{money(tb.totalCredit, 'YER', lang)}</td>
                   <td className="px-4 py-3 text-end">{tb.balanced ? '✅' : '⚠️'}</td></tr>
               </tfoot>
             </table>
@@ -208,7 +208,7 @@ function Row({ l, v, strong, small }: { l: string; v: number; strong?: boolean; 
   return (
     <div className={`flex items-center justify-between ${strong ? 'border-t border-ink-100 pt-2 dark:border-white/10' : ''} ${small ? 'py-1 text-xs' : 'py-1.5 text-sm'}`}>
       <span className={strong ? 'font-bold' : 'text-ink-500'}>{l}</span>
-      <span className={`num ${strong ? 'text-base font-extrabold' : 'font-semibold'} ${v < 0 ? 'text-red-500' : ''}`}>{money(Math.abs(v), 'SAR', 'en')}</span>
+      <span className={`num ${strong ? 'text-base font-extrabold' : 'font-semibold'} ${v < 0 ? 'text-red-500' : ''}`}>{money(Math.abs(v), 'YER', 'en')}</span>
     </div>
   );
 }

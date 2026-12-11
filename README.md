@@ -1,130 +1,108 @@
-# 🌍 Global Store — جلوبال ستور
+﻿# Global Store (جلوبال ستور)
 
-منصة متكاملة لإدارة محل جوالات وإكسسوارات: **متجر تفاعلي** للبيع والشراء + **نظام محاسبي بالقيد المزدوج** + **لوحة إدارة** للمخزون والصيانة والموظفين، بواجهة عربية/إنجليزية كاملة (RTL/LTR).
+Integrated app for a mobile phone store: storefront, POS/admin operations, repair workshop, and accounting. Supports Arabic/English and RTL/LTR.
 
-> 🔗 **النسخة المنشورة (تجريبية):** https://u3kjnzycrhqvc.space.minimax.io
+## Production model
 
----
+This repository contains two runtime modes:
 
-## ⚡ التشغيل السريع
+1. **Full-stack production (recommended for real deployment)**: Express API (`server/`) + built SPA (`dist/`) served by the same Node process. Uses SQLite (better-sqlite3) on the server, JWT cookie auth, RBAC, CSRF protection, rate limiting, Helmet/CSP, Zod validation, and audit logging.
+2. **Standalone browser demo**: Vite frontend with local `sql.js` (IndexedDB) data. Useful for demo/offline preview; **not** the recommended multi-user production backend.
 
+> The frontend UI is currently a rich standalone/demo client. For real production data integrity and multi-user access, deploy the API and use it as the authoritative backend. The API includes the core business routes (auth, catalog, sales, repairs, accounting, admin).
+
+## Quick start (local)
+
+### Frontend demo (no backend)
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # production bundle → dist/
-npm test           # 5 اختبارات آلية
+npm run dev      # http://localhost:5173
 ```
 
-### 🔑 حسابات العرض
+Demo accounts (local browser DB only, password `Global@2025`): `admin`, `manager`, `accountant`, `sales1`, `tech1`, `viewer`.
+Set `VITE_DEMO_MODE=false` before building to hide demo credentials on the login screen.
 
-| المستخدم | الدور |
-|---------|-------|
-| `admin` | مدير عام — كل الصلاحيات |
-| `manager` | مدير فرع |
-| `accountant` | محاسب — دفاتر وقيود |
-| `sales1` | موظف مبيعات |
-| `tech1` | فني صيانة |
-| `viewer` | قراءة فقط |
+### Full-stack local (production-like)
+```bash
+npm install
+npm run build
 
-كلمة المرور الموحّدة: `Global@2025`
-
-> ⚠️ **بيانات العرض فقط.** كل الأرقام في المستودع بيانات وهمية للتجربة. **غيّر الحسابات وكلمة المرور قبل أي استخدام حقيقي.**
-
----
-
-## 🧩 المميزات
-
-### 🛒 المتجر
-كتالوج منتجات مع تصنيفات وفلترة، صفحات منتج، سلة، **checkout**، تأكيد طلب، و**تتبّع الطلب** برقمه.
-صفحة حجز صيانة أونلاين.
-
-### 📊 النظام المحاسبي (قيد مزدوج)
-مولّد قيود تلقائي لكل عملية (بيع/شراء/دفع/مصروف) — **كل قيد متوازن تلقائياً**.
-- دفتر اليومية (Journal)
-- دفتر الأستاذ (Ledger)
-- ميزان المراجعة (Trial Balance)
-- الميزانية العمومية (Balance Sheet)
-- ضريبة القيمة المضافة (VAT)
-- كشوف الحساب (Statements)
-- سندات القبض والصرف
-
-### 📦 الإدارة
-مخزون مع **حركة مخزون** لكل صنف، مشتريات، موردون وعملاء، صيانة وتشخيص ذكي، موظفون، إعدادات.
-
-### 🤖 الذكاء الاصطناعي
-مساعد مدمج: تحليل تشخيص أعطال الأجهزة، اقتراحات، وتنبيهات المخزون.
-
-### 🌍 i18n
-عربي + إنجليزي كامل مع دعم **RTL/LTR**، تبديل فوري بلا إعادة تحميل.
-
----
-
-## 🏗️ البنية
-
-```
-src/
-  db/            مخطط SQLite + طبقة البيانات (sql.js) + البيانات التجريبية
-  accounting/    محرّك القيد المزدوج
-  ops/           منطق البيع والشراء والصيانة
-  ai/            محرّك الذكاء الاصطناعي
-  app/           الحالة العامة (State) + RequireAuth
-  layouts/       تخطيط المتجر ولوحة الإدارة
-  pages/         store/ · admin/ · accounting/ · ai/
-  ui/            مكوّنات مشتركة
-  i18n/          الترجمات
-
-server/          API آمن (Express)
-  src/           المسارات · المصادقة · RBAC · التحقق
-  SECURITY.md    وثيقة الأمان
-  render.yaml    نشر على Render
+cd server
+npm install
+cp .env.example .env   # set JWT_SECRET and ADMIN_PASSWORD
+npm run migrate        # creates DB/schema and initial admin (when ADMIN_PASSWORD is set)
+npm start              # serves API + SPA on http://localhost:8080
 ```
 
-**نموذج التشغيل:** الواجهة تعمل **مستقلة** عبر `sql.js` داخل IndexedDB — بدون خادم.
-وفي نفس الوقت `server/` فيه API آمن كامل (JWT + httpOnly cookies، RBAC، CSRF، rate limiting، Helmet/CSP، Zod، سجل تدقيق) جاهز للإنتاج.
+## Environment variables
 
----
+See:
+- `server/.env.example` - API/server config (required: strong `JWT_SECRET` in production, set `ADMIN_PASSWORD` for first bootstrap)
+- `.env.example` - frontend build flags (`VITE_DEMO_MODE`)
 
-## 🛡️ الأمان
+Important:
+- `JWT_SECRET` must be a long random value in production (server refuses to start with the dev default when `NODE_ENV=production`).
+- `ADMIN_PASSWORD` is used only when the DB has no users; run `npm run migrate` after setting it.
+- `CORS_ORIGINS` must contain your real frontend/API origin(s).
 
-- مصادقة JWT داخل **httpOnly cookies** (لا `localStorage`)
-- **CSRF** double-submit token على كل طلب يغيّر البيانات
-- **RBAC** — 6 أدوار بصلاحيات دقيقة
-- **Rate limiting** على المسارات الحساسة
-- **Helmet + CSP** صارمة
-- تحقق من كل المدخلات بـ **Zod**
-- **سجل تدقيق** لكل عملية حساسة
-- تشفير كلمات المرور بـ `scrypt`
-
-التفاصيل الكاملة في [`server/SECURITY.md`](server/SECURITY.md).
-
----
-
-## 🧪 الاختبارات
-
-البناء الناجح **لا يعني** إن التطبيق يشتغل — عشان كذا فيه اختبارات تشغّل الـ bundle فعلياً:
+## Docker (recommended)
 
 ```bash
-npm test
+# from repo root
+# create server env values (JWT_SECRET required)
+export JWT_SECRET='replace-with-long-random-secret'
+export ADMIN_PASSWORD='ChangeMe!Strong123'
+docker compose up --build
 ```
 
-| الاختبار | يكشف |
-|---------|-------|
-| `test-imports.mjs` | استيراد رمز غير موجود |
-| `test-icons.mjs` | أيقونة مفقودة ← شاشة بيضاء |
-| `test-jsx.mjs` | مكوّن JSX بدون استيراد ← شاشة فاضية |
-| `test-render.mjs` | الـ bundle لا يرسم محتوى فعلياً |
-| `test-login.mjs` | تسجيل الدخول الحقيقي يوصل للوحة التحكم |
+App: http://localhost:8080  
+Health: http://localhost:8080/api/health
 
-> كل اختبار من هذي كشف خطأ حقيقي فعلي في التطوير. لا تحذفها 😄
+The compose file persists SQLite data in a Docker volume (`gs_data`).
 
----
+## Tests / checks
 
-## 🛠️ التقنيات
+```bash
+npm run check   # TypeScript
+npm run build   # production frontend build
+npm test        # import/icon/jsx/render/login smoke tests
+```
 
-React 19 · TypeScript · Vite · Tailwind CSS · React Router · sql.js · Recharts · Express · Zod · lucide-react
+Server syntax check:
+```bash
+node --check server/src/index.js
+```
 
----
+## Security notes
 
-## 📄 الترخيص
+- Passwords hashed with PBKDF2-SHA256 (per-user salt).
+- JWT access/refresh tokens in httpOnly cookies; CSRF double-submit token for cookie-auth state changes.
+- RBAC roles: admin, manager, accountant, technician, sales, viewer.
+- Rate limiting (global + login + public repair endpoints), Helmet CSP/HSTS, Zod validation, audit log.
+- Public endpoints are limited to catalog/read and repair ticket creation/triage; operational routes require auth + permission.
 
-MIT — للاستخدام التعليمي والتجريبي. © Global Store
+See `server/SECURITY.md`.
+
+## Project structure
+
+```text
+src/                 Frontend (React + TypeScript + Vite + Tailwind)
+  db/                sql.js browser DB + seed (demo mode)
+  app/               app state/auth/cart
+  pages/             store/admin/accounting/ai pages
+  accounting/        accounting engine/helpers
+server/              Express API (production backend)
+  src/routes/        auth/catalog/sales/repairs/accounting/admin
+  src/lib/           db/jwt/rbac/audit/http/accounting helpers
+  src/migrate.js     schema bootstrap + initial admin seed
+Dockerfile           Full-stack production image (builds SPA + runs API)
+docker-compose.yml   Local/VM production run with persistent SQLite volume
+```
+
+## Notes before going live
+
+- Use HTTPS (required for secure cookies in production).
+- Set strong `JWT_SECRET`, `ADMIN_*`, and `CORS_ORIGINS`.
+- Back up the SQLite data volume/file.
+- Review/demo-disable local demo credentials (`VITE_DEMO_MODE=false`) for production builds.
+- Run `npm audit` and evaluate dependency upgrades in your release process.

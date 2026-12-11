@@ -1,18 +1,14 @@
-# ============================================================
-#  Global Store — .gitignore
-# ============================================================
-
-# dependencies
+﻿# Dependencies
 node_modules/
 .pnp
 .pnp.js
 
-# build output
+# Build output
 dist/
 dist-ssr/
 *.local
 
-# ---------- secrets: never commit ----------
+# Secrets / env (never commit)
 .env
 .env.*
 !.env.example
@@ -21,7 +17,7 @@ dist-ssr/
 secrets.json
 .github-token
 
-# local databases (demo data / WAL)
+# Local databases / runtime data
 server/data/
 *.sqlite
 *.sqlite-journal
@@ -30,33 +26,23 @@ server/data/
 *.db
 *.db-journal
 
-# uploads / exports
-uploads/
-exports/
-
-# logs
-logs
+# Logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-# caches
+# Caches / coverage
 .cache/
 .vite/
 coverage/
 *.tsbuildinfo
 
-# editors & OS
+# Editors / OS
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 Thumbs.db
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?

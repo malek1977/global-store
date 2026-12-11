@@ -55,7 +55,7 @@ export default function Employees() {
         <StatCard label={t('adm.employees')} value={num(staff.length, lang)} icon={<Users size={19} />} tone="brand" />
         <StatCard label={t('adm.users')} value={num(users.filter((u) => u.status === 'active').length, lang)} icon={<ShieldCheck size={19} />} tone="good" />
         <StatCard label={t('adm.technicians')} value={num(techs.length, lang)} icon={<Wrench size={19} />} tone="ai" />
-        <StatCard label={lang === 'ar' ? 'إجمالي الرواتب' : 'Monthly payroll'} value={money(payroll, 'SAR', lang)} icon={<Briefcase size={19} />} tone="info" />
+        <StatCard label={lang === 'ar' ? 'إجمالي الرواتب' : 'Monthly payroll'} value={money(payroll, 'YER', lang)} icon={<Briefcase size={19} />} tone="info" />
       </div>
 
       <Card>
@@ -83,7 +83,7 @@ export default function Employees() {
                     <td className="text-xs">{e.department}</td>
                     <td className="text-xs">{e.job_title}</td>
                     <td className="text-xs">{lang === 'ar' ? e.branch_ar : e.branch_en}</td>
-                    <td className="num text-end text-xs font-bold">{money(e.salary, 'SAR', lang)}</td>
+                    <td className="num text-end text-xs font-bold">{money(e.salary, 'YER', lang)}</td>
                     <td className="text-xs">{fmtDate(e.hire_date, lang)}</td>
                     <td>{can('admin.employees.write') && (
                       <button onClick={() => setEdit(e)} className="btn-ghost btn-sm"><KeyRound size={13} /></button>

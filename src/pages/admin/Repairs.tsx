@@ -55,8 +55,8 @@ export default function Repairs() {
       <div className="stat-grid">
         <StatCard label={t('dash.openTickets')} value={num(wb.open, lang)} icon={<Wrench size={19} />} tone="brand" />
         <StatCard label={lang === 'ar' ? 'تجاوز الموعد' : 'SLA breached'} value={num(slaRisk, lang)} icon={<AlertTriangle size={19} />} tone={slaRisk ? 'bad' : 'good'} />
-        <StatCard label={lang === 'ar' ? 'إيراد الصيانة' : 'Repair revenue'} value={money(wb.revenue, 'SAR', lang)} icon={<CheckCircle2 size={19} />} tone="good" />
-        <StatCard label={lang === 'ar' ? 'متوسط قيمة التذكرة' : 'Avg ticket'} value={money(wb.avgTicket, 'SAR', lang)} icon={<Cpu size={19} />} tone="info" />
+        <StatCard label={lang === 'ar' ? 'إيراد الصيانة' : 'Repair revenue'} value={money(wb.revenue, 'YER', lang)} icon={<CheckCircle2 size={19} />} tone="good" />
+        <StatCard label={lang === 'ar' ? 'متوسط قيمة التذكرة' : 'Avg ticket'} value={money(wb.avgTicket, 'YER', lang)} icon={<Cpu size={19} />} tone="info" />
       </div>
 
       <Card>
@@ -128,7 +128,7 @@ export default function Repairs() {
                         <td className="num text-end text-xs">
                           <span className={late ? 'font-bold text-red-500' : ''}>{x.ai_eta_hours ? `${x.ai_eta_hours}h` : '—'}</span>
                         </td>
-                        <td className="num text-end text-xs font-bold">{x.final_cost > 0 ? money(x.final_cost, 'SAR', lang) : '—'}</td>
+                        <td className="num text-end text-xs font-bold">{x.final_cost > 0 ? money(x.final_cost, 'YER', lang) : '—'}</td>
                       </tr>
                     );
                   })}
@@ -161,7 +161,7 @@ export default function Repairs() {
                     <div className={`h-full rounded-full ${load > 90 ? 'bg-red-500' : load > 65 ? 'bg-amber-500' : 'bg-signal-500'}`} style={{ width: `${load}%` }} />
                   </div>
                   <p className="num mt-3 text-xs text-ink-500">
-                    {lang === 'ar' ? 'أنجز' : 'Produced'}: <b>{money(x.produced, 'SAR', lang)}</b>
+                    {lang === 'ar' ? 'أنجز' : 'Produced'}: <b>{money(x.produced, 'YER', lang)}</b>
                   </p>
                   <p className="mt-1 truncate text-[10px] text-ink-400">{x.skills}</p>
                 </div>
@@ -185,7 +185,7 @@ export default function Repairs() {
                         <div className="h-full rounded-lg bg-gradient-to-r from-brand-500 to-brand-400" style={{ width: `${(b.n / max) * 100}%` }} />
                       </div>
                       <span className="num w-8 shrink-0 text-end text-xs font-bold">{b.n}</span>
-                      <span className="num w-20 shrink-0 text-end text-[10px] text-ink-400">{money(b.avg_cost, 'SAR', lang)}</span>
+                      <span className="num w-20 shrink-0 text-end text-[10px] text-ink-400">{money(b.avg_cost, 'YER', lang)}</span>
                     </div>
                   );
                 })}
@@ -218,7 +218,7 @@ export default function Repairs() {
                     'bg-brand-500/10 ring-ink-500/20'}`}>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">{t(`status.${s.status}`)}</p>
                     <p className="num mt-1 text-xl font-extrabold">{s.n}</p>
-                    <p className="num text-[10px] text-ink-400">{money(s.value, 'SAR', lang)}</p>
+                    <p className="num text-[10px] text-ink-400">{money(s.value, 'YER', lang)}</p>
                   </div>
                 ))}
               </div>
@@ -321,13 +321,13 @@ function TicketDrawer({ ticket, onClose, onDone }: { ticket: Row | null; onClose
         <div>
           <div className="mb-2 flex items-center justify-between">
             <p className="label !mb-0">{t('repair.parts')}</p>
-            <span className="num text-xs font-bold">{money(ticket.parts_cost, 'SAR', lang)}</span>
+            <span className="num text-xs font-bold">{money(ticket.parts_cost, 'YER', lang)}</span>
           </div>
           <div className="space-y-1.5">
             {parts.map((p: any) => (
               <div key={p.id} className="flex items-center justify-between rounded-lg bg-ink-50 px-3 py-2 text-xs dark:bg-white/5">
                 <span>{p.label}</span>
-                <span className="num font-bold">{money(p.unit_price * p.qty, 'SAR', lang)}</span>
+                <span className="num font-bold">{money(p.unit_price * p.qty, 'YER', lang)}</span>
               </div>
             ))}
             {parts.length === 0 && <p className="py-2 text-center text-xs text-ink-400">{lang === 'ar' ? 'لم تُسجَّل قطع بعد' : 'No parts recorded'}</p>}
@@ -379,7 +379,7 @@ function TicketDrawer({ ticket, onClose, onDone }: { ticket: Row | null; onClose
         {/* settle */}
         {editable && ticket.status === 'completed' && (
           <Button className="w-full" onClick={() => {
-            try { settleTicket(ticket.id, 'cash', user?.id); onDone(money(ticket.final_cost, 'SAR', lang)); onClose(); }
+            try { settleTicket(ticket.id, 'cash', user?.id); onDone(money(ticket.final_cost, 'YER', lang)); onClose(); }
             catch (e: any) { onDone(String(e.message)); }
           }}>
             <CheckCircle2 size={16} /> {lang === 'ar' ? 'تحصيل وتسليم' : 'Settle & deliver'}

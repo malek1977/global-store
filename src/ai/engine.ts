@@ -45,7 +45,7 @@ export function buildInsights(): Insight[] {
     title_ar: `المبيعات ${growth >= 0 ? 'في نمو' : 'تراجع'} بنسبة ${Math.abs(growth)}%`,
     title_en: `Sales ${growth >= 0 ? 'grew' : 'fell'} ${Math.abs(growth)}%`,
     body_ar: `إيرادات آخر 30 يوماً ${k30.revenue.toLocaleString('en-US')} ر.س مقابل ${kPrev.revenue.toLocaleString('en-US')} ر.س في الفترة السابقة. متوسط آخر 60 يوماً ${Math.round(k60.revenue / 2).toLocaleString('en-US')} ر.س.`,
-    body_en: `Last 30 days revenue is ${k30.revenue.toLocaleString('en-US')} SAR vs ${kPrev.revenue.toLocaleString('en-US')} SAR in the prior period. 60-day average ${Math.round(k60.revenue / 2).toLocaleString('en-US')} SAR.`,
+    body_en: `Last 30 days revenue is ${k30.revenue.toLocaleString('en-US')} YER vs ${kPrev.revenue.toLocaleString('en-US')} YER in the prior period. 60-day average ${Math.round(k60.revenue / 2).toLocaleString('en-US')} YER.`,
     metric: growth, data: { k30, kPrev },
   });
 
@@ -74,7 +74,7 @@ export function buildInsights(): Insight[] {
       title_ar: `تركّز الذمم المدينة ${conc}%`,
       title_en: `Receivables concentration ${conc}%`,
       body_ar: `أكبر 5 عملاء تمثل ${top5.toLocaleString('en-US')} ر.س من إجمالي الذمم ${arTotal.toLocaleString('en-US')} ر.س. ${conc > 60 ? 'تركّز مرتفع — راجع حدود الائتمان.' : 'التركّز ضمن النطاق الآمن.'}`,
-      body_en: `Top 5 customers hold ${top5.toLocaleString('en-US')} SAR of ${arTotal.toLocaleString('en-US')} SAR total. ${conc > 60 ? 'High concentration — review credit limits.' : 'Within a safe range.'}`,
+      body_en: `Top 5 customers hold ${top5.toLocaleString('en-US')} YER of ${arTotal.toLocaleString('en-US')} YER total. ${conc > 60 ? 'High concentration — review credit limits.' : 'Within a safe range.'}`,
       metric: conc, data: { topDebtors },
     });
   }
@@ -94,7 +94,7 @@ export function buildInsights(): Insight[] {
       title_ar: `${overdue.length} فاتورة متأخرة السداد`,
       title_en: `${overdue.length} overdue invoices`,
       body_ar: `إجمالي المتأخرات ${totalOverdue.toLocaleString('en-US')} ر.س. أقدمها "${worst.name}" بمبلغ ${round2(worst.due).toLocaleString('en-US')} ر.س منذ ${worst.age} يوماً.`,
-      body_en: `Total overdue ${totalOverdue.toLocaleString('en-US')} SAR. Oldest is ${worst.name} for ${round2(worst.due).toLocaleString('en-US')} SAR, ${worst.age} days old.`,
+      body_en: `Total overdue ${totalOverdue.toLocaleString('en-US')} YER. Oldest is ${worst.name} for ${round2(worst.due).toLocaleString('en-US')} YER, ${worst.age} days old.`,
       metric: totalOverdue, data: { overdue },
     });
   }
@@ -111,7 +111,7 @@ export function buildInsights(): Insight[] {
     out.push({
       kind: 'opportunity', severity: 'warn', module: 'inventory',
       title_ar: `مخزون راكد بقيمة ${deadValue.toLocaleString('en-US')} ر.س`,
-      title_en: `Dead stock worth ${deadValue.toLocaleString('en-US')} SAR`,
+      title_en: `Dead stock worth ${deadValue.toLocaleString('en-US')} YER`,
       body_ar: `${dead.length} صنف لم يُبع خلال 6 أشهر. اقترح حزمة تخفيض 10–20% لتحرير رأس المال.`,
       body_en: `${dead.length} SKUs had no sales in 6 months. Consider a 10–20% markdown bundle to free up capital.`,
       metric: deadValue, data: { dead },
@@ -127,7 +127,7 @@ export function buildInsights(): Insight[] {
       title_ar: `${k30.lowStockCount} صنف تحت حد الطلب`,
       title_en: `${k30.lowStockCount} SKUs below reorder level`,
       body_ar: `أبرزها: ${low.slice(0, 3).map((r) => r.name_ar).join('، ')}. تكلفة إعادة التخزين التقديرية ${need.toLocaleString('en-US')} ر.س.`,
-      body_en: `Top items: ${low.slice(0, 3).map((r) => r.name_en).join(', ')}. Estimated restock cost ${need.toLocaleString('en-US')} SAR.`,
+      body_en: `Top items: ${low.slice(0, 3).map((r) => r.name_en).join(', ')}. Estimated restock cost ${need.toLocaleString('en-US')} YER.`,
       metric: need, data: { low },
     });
   }
@@ -156,7 +156,7 @@ export function buildInsights(): Insight[] {
         title_ar: `معدل ضريبة فعلي ${eff}%`,
         title_en: `Effective VAT rate ${eff}%`,
         body_ar: `المستحق ${v.netPayable.toLocaleString('en-US')} ر.س على مبيعات ${v.salesBase.toLocaleString('en-US')} ر.س. راجع الفواتير المعفاة أو غير المستحقة في المبيعات المسجلة خارج النظام.`,
-        body_en: `Payable ${v.netPayable.toLocaleString('en-US')} SAR on sales of ${v.salesBase.toLocaleString('en-US')} SAR. Review exempt or out-of-scope invoices.`,
+        body_en: `Payable ${v.netPayable.toLocaleString('en-US')} YER on sales of ${v.salesBase.toLocaleString('en-US')} YER. Review exempt or out-of-scope invoices.`,
         metric: eff,
       });
     }
@@ -169,9 +169,9 @@ export function buildInsights(): Insight[] {
   out.push({
     kind: 'forecast', severity: 'info', module: 'accounting',
     title_ar: `صافي ربح السنة المتوقع ${projected.toLocaleString('en-US')} ر.س`,
-    title_en: `Projected annual net profit ${projected.toLocaleString('en-US')} SAR`,
+    title_en: `Projected annual net profit ${projected.toLocaleString('en-US')} YER`,
     body_ar: `المحقق حتى اليوم ${pl.netProfit.toLocaleString('en-US')} ر.س خلال ${dayOfYear} يوماً. الهامش الصافي ${pl.netMarginPct}%.`,
-    body_en: `Achieved YTD ${pl.netProfit.toLocaleString('en-US')} SAR over ${dayOfYear} days. Net margin ${pl.netMarginPct}%.`,
+    body_en: `Achieved YTD ${pl.netProfit.toLocaleString('en-US')} YER over ${dayOfYear} days. Net margin ${pl.netMarginPct}%.`,
     metric: projected, data: { pl, dayOfYear },
   });
 
@@ -269,7 +269,7 @@ function parsePeriod(text: string): { from: string; to: string; label_ar: string
   return null;
 }
 
-const moneyFmt = (n: number) => `${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SAR`;
+const moneyFmt = (n: number) => `${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} YER`;
 
 export function ask(question: string): Answer {
   const text = (question || '').trim();

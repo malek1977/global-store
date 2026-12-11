@@ -82,18 +82,18 @@ export default function ProductPage() {
 
           <div className="surface mt-6 p-5">
             <div className="flex flex-wrap items-end gap-x-4 gap-y-2">
-              <p className="num text-3xl font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'SAR', lang)}</p>
+              <p className="num text-3xl font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'YER', lang)}</p>
               {p.wholesale_price > 0 && (
                 <div className="ms-auto text-end">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-ink-400">{t('prod.wholesaleFrom')}</p>
-                  <p className="num text-lg font-bold text-signal-600 dark:text-signal-400">{money(p.wholesale_price, 'SAR', lang)}</p>
+                  <p className="num text-lg font-bold text-signal-600 dark:text-signal-400">{money(p.wholesale_price, 'YER', lang)}</p>
                 </div>
               )}
             </div>
 
             <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-ink-500">
               <Package size={13} />
-              {t('cart.vat')} (15%) — {money(p.retail_price * 0.15, 'SAR', lang)}
+              {t('cart.vat')} (15%) — {money(p.retail_price * 0.15, 'YER', lang)}
             </p>
 
             {/* stock */}
@@ -111,7 +111,7 @@ export default function ProductPage() {
                   {tiers.filter((x) => x.tier === 'wholesale').map((x) => (
                     <div key={x.id} className="flex items-center justify-between text-xs">
                       <span className="text-ink-500">{lang === 'ar' ? `من ${x.min_qty} قطعة` : `From ${x.min_qty} units`}</span>
-                      <span className="num font-bold">{money(x.price, 'SAR', lang)}</span>
+                      <span className="num font-bold">{money(x.price, 'YER', lang)}</span>
                     </div>
                   ))}
                 </div>
@@ -139,7 +139,7 @@ export default function ProductPage() {
             )}
             {savings > 0 && (
               <p className="mt-3 text-xs font-semibold text-signal-600 dark:text-signal-400">
-                {t('prod.save')} {money(savings, 'SAR', lang)} {lang === 'ar' ? 'عند شراء بالجملة' : 'with wholesale pricing'}
+                {t('prod.save')} {money(savings, 'YER', lang)} {lang === 'ar' ? 'عند شراء بالجملة' : 'with wholesale pricing'}
               </p>
             )}
           </div>

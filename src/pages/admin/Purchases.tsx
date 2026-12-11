@@ -42,8 +42,8 @@ export default function Purchases() {
     <div className="space-y-5">
       <div className="stat-grid">
         <StatCard label={t('adm.purchases')} value={num(totals.count, lang)} icon={<ShoppingCart size={19} />} tone="brand" />
-        <StatCard label={lang === 'ar' ? 'إجمالي المشتريات' : 'Total purchased'} value={money(totals.value, 'SAR', lang)} icon={<Package size={19} />} tone="info" />
-        <StatCard label={lang === 'ar' ? 'غير مسدّد' : 'Outstanding'} value={money(totals.unpaid, 'SAR', lang)} icon={<Truck size={19} />} tone="bad" />
+        <StatCard label={lang === 'ar' ? 'إجمالي المشتريات' : 'Total purchased'} value={money(totals.value, 'YER', lang)} icon={<Package size={19} />} tone="info" />
+        <StatCard label={lang === 'ar' ? 'غير مسدّد' : 'Outstanding'} value={money(totals.unpaid, 'YER', lang)} icon={<Truck size={19} />} tone="bad" />
         <StatCard label={t('adm.suppliers')} value={num(suppliers.length, lang)} icon={<Truck size={19} />} tone="good" />
       </div>
 
@@ -75,9 +75,9 @@ export default function Purchases() {
                     <td className="text-xs">{fmtDate(o.ordered_at, lang)}</td>
                     <td className="max-w-[180px] truncate text-xs font-semibold">{o.supplier}</td>
                     <td className="num text-end text-xs">{o.item_count ?? '—'}</td>
-                    <td className="num text-end text-xs font-bold">{money(o.total, 'SAR', lang)}</td>
-                    <td className="num text-end text-xs">{money(o.paid, 'SAR', lang)}</td>
-                    <td className="num text-end text-xs font-bold text-red-500">{money(Math.max(0, o.total - o.paid), 'SAR', lang)}</td>
+                    <td className="num text-end text-xs font-bold">{money(o.total, 'YER', lang)}</td>
+                    <td className="num text-end text-xs">{money(o.paid, 'YER', lang)}</td>
+                    <td className="num text-end text-xs font-bold text-red-500">{money(Math.max(0, o.total - o.paid), 'YER', lang)}</td>
                     <td><StatusPill status={o.status === 'received' ? 'delivered' : o.status} lang={lang} /></td>
                     <td><Button size="sm" variant="ghost" onClick={() => setView(o)}>{t('prod.details')}</Button></td>
                   </tr>
@@ -106,8 +106,8 @@ function ViewModal({ order, onClose }: { order: Row | null; onClose: () => void 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Mini label={t('adm.suppliers')} value={order.supplier ?? '—'} />
         <Mini label={t('c.date')} value={fmtDate(order.ordered_at, lang)} />
-        <Mini label={t('acc.total')} value={money(order.total, 'SAR', lang)} />
-        <Mini label={lang === 'ar' ? 'المتبقي' : 'Due'} value={money(order.total - order.paid, 'SAR', lang)} />
+        <Mini label={t('acc.total')} value={money(order.total, 'YER', lang)} />
+        <Mini label={lang === 'ar' ? 'المتبقي' : 'Due'} value={money(order.total - order.paid, 'YER', lang)} />
       </div>
       <div className="table-wrap">
         <table className="tbl">
@@ -118,8 +118,8 @@ function ViewModal({ order, onClose }: { order: Row | null; onClose: () => void 
                 <td className="text-xs font-semibold">{lang === 'ar' ? i.name_ar : i.name_en}</td>
                 <td className="num text-xs">{i.sku}</td>
                 <td className="num text-end text-xs">{num(i.qty, lang)}</td>
-                <td className="num text-end text-xs">{money(i.unit_cost, 'SAR', lang)}</td>
-                <td className="num text-end text-xs font-bold">{money(i.line_total, 'SAR', lang)}</td>
+                <td className="num text-end text-xs">{money(i.unit_cost, 'YER', lang)}</td>
+                <td className="num text-end text-xs font-bold">{money(i.line_total, 'YER', lang)}</td>
               </tr>
             ))}
           </tbody>
@@ -168,7 +168,7 @@ function CreateModal({ open, suppliers, onClose, onDone }: {
         paid: parseFloat(paid || '0'), supplier_ref: ref || undefined, note: note || undefined,
       });
       const po = q<Row>('SELECT order_no FROM purchase_orders WHERE id=?', [id])[0];
-      onDone(`${po.order_no} — ${money(total, 'SAR', lang)}`);
+      onDone(`${po.order_no} — ${money(total, 'YER', lang)}`);
       onClose(); setLines([]); setRef(''); setNote(''); setPaid('');
     } catch (e: any) { onDone(String(e.message ?? e)); }
   };
@@ -176,7 +176,7 @@ function CreateModal({ open, suppliers, onClose, onDone }: {
   return (
     <Modal open={open} onClose={onClose} title={t('adm.newPurchase')} size="lg"
       footer={<><Button variant="ghost" onClick={onClose}>{t('c.cancel')}</Button>
-        <Button onClick={save} disabled={!lines.length}>{t('adm.save')} · {money(total, 'SAR', lang)}</Button></>}>
+        <Button onClick={save} disabled={!lines.length}>{t('adm.save')} · {money(total, 'YER', lang)}</Button></>}>
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label={t('adm.suppliers')} required>
           <Select value={supplier} onChange={(e) => setSupplier(e.target.value ? +e.target.value : '')}>
@@ -216,7 +216,7 @@ function CreateModal({ open, suppliers, onClose, onDone }: {
                 className="w-16 !py-1.5 text-center" inputMode="numeric" dir="ltr" />
               <Input value={l.unit_cost} onChange={(e) => setLines((ls) => ls.map((x, j) => j === i ? { ...x, unit_cost: +e.target.value || 0 } : x))}
                 className="w-24 !py-1.5" inputMode="decimal" dir="ltr" />
-              <span className="num w-24 text-end text-xs font-bold">{money(l.qty * l.unit_cost, 'SAR', lang)}</span>
+              <span className="num w-24 text-end text-xs font-bold">{money(l.qty * l.unit_cost, 'YER', lang)}</span>
               <button onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))} className="text-ink-400 hover:text-red-500">
                 <Trash2 size={15} />
               </button>
@@ -226,9 +226,9 @@ function CreateModal({ open, suppliers, onClose, onDone }: {
       )}
 
       <div className="mt-4 rounded-xl bg-ink-50 p-4 dark:bg-white/5">
-        <div className="flex justify-between text-xs"><span className="text-ink-500">{t('cart.subtotal')}</span><span className="num font-bold">{money(subtotal, 'SAR', lang)}</span></div>
-        <div className="mt-1 flex justify-between text-xs"><span className="text-ink-500">{t('cart.vat')} 15%</span><span className="num font-bold">{money(vat, 'SAR', lang)}</span></div>
-        <div className="mt-2 flex justify-between border-t border-ink-200 pt-2 font-bold dark:border-white/10"><span>{t('acc.total')}</span><span className="num text-brand-600 dark:text-brand-400">{money(total, 'SAR', lang)}</span></div>
+        <div className="flex justify-between text-xs"><span className="text-ink-500">{t('cart.subtotal')}</span><span className="num font-bold">{money(subtotal, 'YER', lang)}</span></div>
+        <div className="mt-1 flex justify-between text-xs"><span className="text-ink-500">{t('cart.vat')} 15%</span><span className="num font-bold">{money(vat, 'YER', lang)}</span></div>
+        <div className="mt-2 flex justify-between border-t border-ink-200 pt-2 font-bold dark:border-white/10"><span>{t('acc.total')}</span><span className="num text-brand-600 dark:text-brand-400">{money(total, 'YER', lang)}</span></div>
       </div>
 
       <div className="mt-3">

@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS company (
   address_en    TEXT,
   phone         TEXT,
   email         TEXT,
-  currency      TEXT NOT NULL DEFAULT 'SAR',
+  currency      TEXT NOT NULL DEFAULT 'YER',
   vat_rate      REAL NOT NULL DEFAULT 0.15,
   fiscal_start  TEXT NOT NULL DEFAULT '01-01',
   logo          TEXT

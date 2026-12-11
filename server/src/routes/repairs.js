@@ -1,34 +1,33 @@
-/* =====================================================================
- *  Repair workshop — tickets with AI triage, workflow and settlement
+﻿/* =====================================================================
+ *  Repair workshop – tickets with AI triage, workflow and settlement
  * ===================================================================== */
 import { Router } from 'express';
 import { z } from 'zod';
-import { db, authenticate } from '../lib/core.js';
+import { db, authenticate, optionalAuthenticate } from '../lib/core.js';
 import { requirePermission } from '../lib/rbac.js';
 import { audit } from '../lib/audit.js';
 import { clean, docId, money, pagination } from '../lib/http.js';
 import { postJournal } from '../lib/accounting.js';
 
 export const router = Router();
-router.use(authenticate);
 
 export const FLOW = ['received', 'diagnosing', 'awaiting_parts', 'in_progress', 'testing', 'completed', 'delivered'];
 
 const PROFILE = {
-  screen: { eta: 4, confidence: 0.93, risk: 'low', parts: ['شاشة كاملة', 'شريط لاصق', 'واقي الكاميرا'] },
-  board: { eta: 26, confidence: 0.61, risk: 'high', parts: ['IC شحن', 'مكثف فلتر', 'شريط لحام'] },
-  water: { eta: 48, confidence: 0.55, risk: 'high', parts: ['تنظيف كحولي', 'شاشة (غالباً)', 'بطارية'] },
+  screen: { eta: 4, confidence: 0.93, risk: 'low', parts: ['شاشة', 'لاصق', 'حماية'] },
+  board: { eta: 26, confidence: 0.61, risk: 'high', parts: ['IC', 'فحص بوردة', 'منفذ شحن'] },
+  water: { eta: 48, confidence: 0.55, risk: 'high', parts: ['تنظيف بوردة', 'فحص مكونات', 'بطارية'] },
   battery: { eta: 3, confidence: 0.96, risk: 'low', parts: ['بطارية'] },
-  audio: { eta: 5, confidence: 0.82, risk: 'med', parts: ['مكبر صوت', 'فلتر سماعة'] },
-  camera: { eta: 6, confidence: 0.85, risk: 'med', parts: ['كاميرا أمامية', 'فلتر الكاميرا'] },
-  port: { eta: 7, confidence: 0.84, risk: 'med', parts: ['منفذ شحن', 'لوحة سفلية'] },
+  audio: { eta: 5, confidence: 0.82, risk: 'med', parts: ['سماعة', 'مايك'] },
+  camera: { eta: 6, confidence: 0.85, risk: 'med', parts: ['كاميرا', 'فلاتة'] },
+  port: { eta: 7, confidence: 0.84, risk: 'med', parts: ['منفذ شحن', 'فلاتة'] },
 };
 
 export function classify(text) {
   const t = String(text || '').toLowerCase();
-  const rules = [[/شاش|screen|display|زجاج|لمس/, 'screen'], [/ماء|مبلل|water|shor|رطوب/, 'water'],
-    [/شحن|charg|power|لا يشغ|طاقة/, 'board'], [/بطاري|batter|تفرغ/, 'battery'],
-    [/صوت|sound|speaker|mic|سماعة/, 'audio'], [/كاميرا|camera/, 'camera'], [/منفذ|port/, 'port']];
+  const rules = [[/شاشة|screen|display|لمس|كسر/, 'screen'], [/ماء|سائل|water|short|رطوبة/, 'water'],
+    [/شحن|بوردة|power|لا يشحن|ic/, 'board'], [/بطارية|battery|تفريغ/, 'battery'],
+    [/صوت|sound|speaker|mic|سماعة/, 'audio'], [/كاميرا|camera/, 'camera'], [/منفذ|port|سوكت/, 'port']];
   for (const [re, k] of rules) if (re.test(t)) return k;
   return 'board';
 }
@@ -38,7 +37,7 @@ export function triage({ issue, priority = 'normal', imei, estimate = 0, brand =
   const p = PROFILE[key];
   const factor = { urgent: 0.5, high: 0.75, normal: 1, low: 1.3 }[priority] ?? 1;
   const eta = Math.round(p.eta * factor);
-  const brandFactor = /iphone|آيفون|galaxy|جالكسي/i.test(`${brand} ${model}`) ? 1.1 : 0.9;
+  const brandFactor = /iphone|ايفون|galaxy|سامسونج/i.test(`${brand} ${model}`) ? 1.1 : 0.9;
   const promisedAt = new Date(Date.now() + eta * 3600 * 1000).toISOString().slice(0, 19).replace('T', ' ');
   return {
     issue_key: key,
@@ -49,10 +48,10 @@ export function triage({ issue, priority = 'normal', imei, estimate = 0, brand =
     est_cost: money(estimate * (key === 'screen' ? 1.4 : 1) * brandFactor),
     promised_at: promisedAt,
     advice: p.risk === 'high'
-      ? 'ننصح العميل بالتوقيع على إقرار مخاطرة قبل بدء الإصلاح، وعدم ضمان الجهاز ضد أعطال مستقبلية.'
+      ? 'يفضل عمل نسخة احتياطية وفحص البوردة قبل اعتماد الإصلاح.'
       : p.risk === 'med'
-        ? 'السعر تقديري حتى بعد التشخيص الكامل.'
-        : 'إصلاح روتيني — يمكن التسليم في نفس اليوم.',
+        ? 'الإصلاح قياسي مع فحص الأجزاء المرتبطة بعد التركيب.'
+        : 'إصلاح مباشر ومتوقع ضمن الوقت المحدد.',
   };
 }
 
@@ -72,7 +71,7 @@ const ticketSchema = z.object({
   branch_id: z.number().int().positive().default(4),
 });
 
-router.get('/', requirePermission('repairs.view'), (req, res) => {
+router.get('/', authenticate, requirePermission('repairs.view'), (req, res) => {
   const { limit, offset, page } = pagination(req.query);
   const where = ['1=1']; const params = [];
   if (req.query.status) { where.push('rt.status = ?'); params.push(clean(req.query.status, 24)); }
@@ -86,8 +85,8 @@ router.get('/', requirePermission('repairs.view'), (req, res) => {
   res.json({ data: rows, meta: { page, limit, total } });
 });
 
-/** Public booking — no authentication required, heavy rate limits apply. */
-router.post('/tickets', (req, res, next) => {
+/** Public booking – no authentication required, heavy rate limits apply. */
+router.post('/tickets', optionalAuthenticate, (req, res, next) => {
   try {
     const input = ticketSchema.parse(req.body);
     const t = triage({ issue: input.issue, priority: input.priority, imei: input.imei, estimate: input.est_cost, brand: input.device_brand, model: input.device_model });
@@ -106,7 +105,7 @@ router.post('/tickets', (req, res, next) => {
         input.technician_id ?? null, input.branch_id, input.passcode_ok ? 1 : 0,
         input.est_cost || t.est_cost, input.warranty_days, t.confidence, t.eta_hours, t.risk, t.promised_at);
       const ticketId = info.lastInsertRowid;
-      db.prepare(`INSERT INTO repair_history (ticket_id, from_status, to_status, note, user_id) VALUES (?,NULL,'received','استلام الجهاز من العميل',?)`)
+      db.prepare(`INSERT INTO repair_history (ticket_id, from_status, to_status, note, user_id) VALUES (?,NULL,'received','تم استلام الطلب',?)`)
         .run(ticketId, req.user?.id ?? null);
       return ticketId;
     })();
@@ -131,7 +130,7 @@ router.post('/triage', (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-router.patch('/:id/status', requirePermission('repairs.write'), (req, res, next) => {
+router.patch('/:id/status', authenticate, requirePermission('repairs.write'), (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const to = z.enum(FLOW).parse(req.body.status);
@@ -156,7 +155,7 @@ router.patch('/:id/status', requirePermission('repairs.write'), (req, res, next)
   } catch (e) { next(e); }
 });
 
-router.post('/:id/settle', requirePermission('repairs.write'), (req, res, next) => {
+router.post('/:id/settle', authenticate, requirePermission('repairs.write'), (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const ticket = db.prepare('SELECT * FROM repair_tickets WHERE id=?').get(id);
@@ -169,7 +168,7 @@ router.post('/:id/settle', requirePermission('repairs.write'), (req, res, next) 
     db.transaction(() => {
       postJournal(db, {
         date: new Date().toISOString().slice(0, 10), kind: 'repair', reference: ticket.ticket_no,
-        memo: `صيانة — ${ticket.device_model}`,
+        memo: `إصلاح ${ticket.device_model}`,
         lines: [
           { code: method === 'bank' ? '1110' : method === 'card' ? '1120' : '1100', debit: final },
           { code: '4400', credit: final },
@@ -185,7 +184,7 @@ router.post('/:id/settle', requirePermission('repairs.write'), (req, res, next) 
   } catch (e) { next(e); }
 });
 
-router.post('/:id/parts', requirePermission('repairs.write'), (req, res, next) => {
+router.post('/:id/parts', authenticate, requirePermission('repairs.write'), (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const body = z.object({
@@ -208,7 +207,7 @@ router.post('/:id/parts', requirePermission('repairs.write'), (req, res, next) =
         db.prepare('UPDATE products SET qty = qty - ? WHERE id=?').run(body.qty, body.product_id);
         db.prepare(
           `INSERT INTO stock_movements (product_id, warehouse_id, kind, qty, unit_cost, ref_type, ref_id, note, user_id)
-           VALUES (?,4,'out',-1,?,'repair_tickets',?,'صرف قطعة غيار',?)`,
+           VALUES (?,4,'out',-1,?,'repair_tickets',?,'صرف قطعة صيانة',?)`,
         ).run(body.product_id, money(body.unit_price), id, req.user.id);
       }
       const partsCost = money((ticket.parts_cost ?? 0) + body.unit_price * body.qty);
@@ -220,7 +219,7 @@ router.post('/:id/parts', requirePermission('repairs.write'), (req, res, next) =
   } catch (e) { next(e); }
 });
 
-router.get('/board/stats', requirePermission('repairs.view'), (_req, res) => {
+router.get('/board/stats', authenticate, requirePermission('repairs.view'), (_req, res) => {
   const byStatus = db.prepare('SELECT status, COUNT(*) AS n, COALESCE(SUM(final_cost),0) AS value FROM repair_tickets GROUP BY status').all();
   const workload = db.prepare(
     `SELECT t.id, t.name, t.specialty, t.max_active, t.rating,

@@ -68,7 +68,7 @@ export default function Inventory() {
       <div className="stat-grid">
         <StatCard label={t('adm.products')} value={num(products.length, lang)} icon={<Package size={19} />} tone="brand"
           sub={`${num(products.reduce((s, p) => s + p.qty, 0), lang)} ${lang === 'ar' ? 'وحدة' : 'units'}`} />
-        <StatCard label={t('adm.valuation')} value={money(totalValue, 'SAR', lang)} icon={<Boxes size={19} />} tone="good" />
+        <StatCard label={t('adm.valuation')} value={money(totalValue, 'YER', lang)} icon={<Boxes size={19} />} tone="good" />
         <StatCard label={lang === 'ar' ? 'تحت حد الطلب' : 'Below reorder'} value={num(low.length, lang)} icon={<AlertTriangle size={19} />} tone="bad" />
         <StatCard label={lang === 'ar' ? 'دوران المخزون' : 'Inventory turns'} value={`${turnover.turns}×`} icon={<ArrowRightLeft size={19} />} tone="info"
           sub={lang === 'ar' ? 'خلال 90 يوم' : 'last 90 days'} />
@@ -114,9 +114,9 @@ export default function Inventory() {
                         <span className={`num font-bold ${p.qty <= 0 ? 'text-red-500' : p.qty <= p.reorder_level ? 'text-amber-500' : ''}`}>{num(p.qty, lang)}</span>
                       </td>
                       <td className="num text-end text-xs text-ink-500">{num(p.reorder_level, lang)}</td>
-                      <td className="num text-end text-xs">{money(p.cost_price, 'SAR', lang)}</td>
-                      <td className="num text-end text-xs">{money(p.retail_price, 'SAR', lang)}</td>
-                      <td className="num text-end text-xs font-bold">{money(p.qty * p.cost_price, 'SAR', lang)}</td>
+                      <td className="num text-end text-xs">{money(p.cost_price, 'YER', lang)}</td>
+                      <td className="num text-end text-xs">{money(p.retail_price, 'YER', lang)}</td>
+                      <td className="num text-end text-xs font-bold">{money(p.qty * p.cost_price, 'YER', lang)}</td>
                       <td>
                         {can('admin.inventory.write') && (
                           <button onClick={() => setAdjust(p)} className="btn-ghost btn-sm">
@@ -149,8 +149,8 @@ export default function Inventory() {
                       <td className="num text-xs">{p.sku}</td>
                       <td className="text-end"><Badge tone={p.qty <= 0 ? 'bad' : 'warn'}>{num(p.qty, lang)}</Badge></td>
                       <td className="num text-end text-xs">{num(p.reorder_level, lang)}</td>
-                      <td className="num text-end text-xs">{money(p.cost_price, 'SAR', lang)}</td>
-                      <td className="num text-end text-xs font-bold text-amber-500">{money(p.qty * p.cost_price, 'SAR', lang)}</td>
+                      <td className="num text-end text-xs">{money(p.cost_price, 'YER', lang)}</td>
+                      <td className="num text-end text-xs font-bold text-amber-500">{money(p.qty * p.cost_price, 'YER', lang)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -188,7 +188,7 @@ export default function Inventory() {
                         </Badge>
                       </td>
                       <td className="num text-end text-xs font-bold text-brand-600 dark:text-brand-400">{num(r.suggestQty, lang)}</td>
-                      <td className="num text-end text-xs">{money(r.suggestCost, 'SAR', lang)}</td>
+                      <td className="num text-end text-xs">{money(r.suggestCost, 'YER', lang)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -216,8 +216,8 @@ export default function Inventory() {
                       <td className="font-semibold">{lang === 'ar' ? v.name_ar : v.name_en}</td>
                       <td className="num text-end text-xs">{num(v.items, lang)}</td>
                       <td className="num text-end text-xs">{num(v.units, lang)}</td>
-                      <td className="num text-end text-xs font-bold">{money(v.cost_value, 'SAR', lang)}</td>
-                      <td className="num text-end text-xs">{money(v.retail_value, 'SAR', lang)}</td>
+                      <td className="num text-end text-xs font-bold">{money(v.cost_value, 'YER', lang)}</td>
+                      <td className="num text-end text-xs">{money(v.retail_value, 'YER', lang)}</td>
                       <td className="num text-end text-xs font-bold text-signal-600 dark:text-signal-400">{margin.toFixed(1)}%</td>
                     </tr>
                   );
@@ -228,8 +228,8 @@ export default function Inventory() {
                   <td className="px-4 py-3">{t('c.total')}</td>
                   <td className="num px-4 py-3 text-end">{num(valuation.reduce((s, v) => s + v.items, 0), lang)}</td>
                   <td className="num px-4 py-3 text-end">{num(valuation.reduce((s, v) => s + v.units, 0), lang)}</td>
-                  <td className="num px-4 py-3 text-end">{money(valuation.reduce((s, v) => s + v.cost_value, 0), 'SAR', lang)}</td>
-                  <td className="num px-4 py-3 text-end">{money(valuation.reduce((s, v) => s + v.retail_value, 0), 'SAR', lang)}</td>
+                  <td className="num px-4 py-3 text-end">{money(valuation.reduce((s, v) => s + v.cost_value, 0), 'YER', lang)}</td>
+                  <td className="num px-4 py-3 text-end">{money(valuation.reduce((s, v) => s + v.retail_value, 0), 'YER', lang)}</td>
                   <td />
                 </tr>
               </tfoot>
@@ -262,7 +262,7 @@ export default function Inventory() {
                     <td className={`num text-end text-xs font-bold ${m.qty > 0 ? 'text-signal-600 dark:text-signal-400' : 'text-red-500'}`}>
                       {m.qty > 0 ? '+' : ''}{num(m.qty, lang)}
                     </td>
-                    <td className="num text-end text-xs">{money(m.unit_cost, 'SAR', lang)}</td>
+                    <td className="num text-end text-xs">{money(m.unit_cost, 'YER', lang)}</td>
                     <td className="text-xs text-ink-500">{m.note ?? '—'}</td>
                     <td className="text-xs">{m.staff ?? '—'}</td>
                   </tr>

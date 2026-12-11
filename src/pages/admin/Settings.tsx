@@ -15,7 +15,7 @@ import { exportDatabase, importDatabase, hardReset } from '../../db/db';
 import { MAX_ATTEMPTS, LOCK_MS, PERMISSIONS } from '../../lib/security';
 import { q } from '../../db/db';
 
-const CURRENCIES = ['SAR', 'AED', 'KWD', 'QAR', 'EGP', 'JOD', 'USD'];
+const CURRENCIES = ['YER', 'SAR', 'AED', 'KWD', 'QAR', 'EGP', 'JOD', 'USD'];
 
 export default function Settings() {
   const { t, lang, toggleLang } = useI18n();
@@ -110,7 +110,7 @@ export default function Settings() {
             <Input value={f.email ?? ''} onChange={(e) => setF({ ...f, email: e.target.value })} dir="ltr" />
           </Field>
           <Field label={lang === 'ar' ? 'العملة' : 'Currency'}>
-            <Select value={f.currency ?? 'SAR'} onChange={(e) => setF({ ...f, currency: e.target.value })}>
+            <Select value={f.currency ?? 'YER'} onChange={(e) => setF({ ...f, currency: e.target.value })}>
               {CURRENCIES.map((c) => <option key={c}>{c}</option>)}
             </Select>
           </Field>

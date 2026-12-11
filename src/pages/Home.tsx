@@ -121,7 +121,7 @@ export default function Home() {
                       <Smartphone size={28} className="text-brand-500/70" />
                     </div>
                     <p className="line-clamp-2 text-xs font-semibold leading-snug">{lang === 'ar' ? p.name_ar : p.name_en}</p>
-                    <p className="num mt-1.5 text-sm font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'SAR', lang)}</p>
+                    <p className="num mt-1.5 text-sm font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'YER', lang)}</p>
                   </Link>
                 ))}
               </div>
@@ -190,8 +190,8 @@ export default function Home() {
                     </div>
                     <p className="line-clamp-2 text-sm font-semibold">{lang === 'ar' ? p.name_ar : p.name_en}</p>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="num text-lg font-extrabold text-brand-400">{money(p.retail_price, 'SAR', lang)}</span>
-                      <span className="num text-xs text-ink-500 line-through">{money(Math.round(p.cost_price * 1.35), 'SAR', lang)}</span>
+                      <span className="num text-lg font-extrabold text-brand-400">{money(p.retail_price, 'YER', lang)}</span>
+                      <span className="num text-xs text-ink-500 line-through">{money(Math.round(p.cost_price * 1.35), 'YER', lang)}</span>
                     </div>
                   </Link>
                 );
@@ -264,7 +264,7 @@ export default function Home() {
               </div>
               <div className="p-4">
                 <p className="line-clamp-2 min-h-[2.5rem] text-xs font-semibold leading-snug">{lang === 'ar' ? p.name_ar : p.name_en}</p>
-                <p className="num mt-2 text-sm font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'SAR', lang)}</p>
+                <p className="num mt-2 text-sm font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'YER', lang)}</p>
               </div>
             </Link>
           ))}
@@ -288,7 +288,7 @@ export default function Home() {
               </div>
               <p className="line-clamp-2 min-h-[2.5rem] text-xs font-semibold leading-snug">{lang === 'ar' ? p.name_ar : p.name_en}</p>
               <div className="mt-2 flex items-center justify-between">
-                <span className="num text-sm font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'SAR', lang)}</span>
+                <span className="num text-sm font-extrabold text-brand-600 dark:text-brand-400">{money(p.retail_price, 'YER', lang)}</span>
                 {Number(p.sold) > 0 && (
                   <span className="flex items-center gap-1 text-[10px] font-bold text-ink-400">
                     <TrendingUp size={11} className="text-signal-500" /> {p.sold}
