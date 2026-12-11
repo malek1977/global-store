@@ -11,6 +11,7 @@ import { useQuery, useCart } from '../../app/state';
 import { q, one, type Row } from '../../db/db';
 import { Badge, Button, Loading, EmptyState } from '../../ui/primitives';
 import { money } from '../../lib/format';
+import { categoryImage } from '../../lib/categoryImages';
 import { ProductCard } from './Catalog';
 
 export default function ProductPage() {
@@ -57,12 +58,10 @@ export default function ProductPage() {
         {/* ------------------------------------------------------ visual */}
         <div>
           <div className="surface relative grid aspect-square place-items-center overflow-hidden bg-gradient-to-br from-ink-100 via-white to-ink-50 p-6 dark:from-white/[0.06] dark:via-ink-900 dark:to-transparent">
-            {p.image ? (
-              <img src={p.image} alt={lang === 'ar' ? p.name_ar : p.name_en}
-                className="max-h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal" loading="lazy"
-                onError={(e) => { (e.currentTarget as HTMLImageElement).style.display='none'; const fb = e.currentTarget.nextElementSibling as HTMLElement | null; if (fb) fb.style.display='grid'; }} />
-            ) : null}
-            <div className={p.image ? 'hidden place-items-center' : 'grid place-items-center'}>
+            <img src={p.image || categoryImage(p.cat_slug, p.id)} alt={lang === 'ar' ? p.name_ar : p.name_en}
+              className="max-h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal" loading="lazy"
+              onError={(e) => { const el=e.currentTarget as HTMLImageElement; if(!el.dataset.fallback){ el.dataset.fallback='1'; el.src=categoryImage(p.cat_slug,0); } else { el.style.display='none'; const fb=el.nextElementSibling as HTMLElement|null; if(fb) fb.style.display='grid'; } }} />
+            <div className="hidden place-items-center">
               <Package size={110} className="text-brand-500/25" />
             </div>
             <div className="absolute start-4 top-4 flex gap-2">
