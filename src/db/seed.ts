@@ -280,7 +280,7 @@ export async function buildSeed(db: any): Promise<void> {
   ];
   branches.forEach((b, i) =>
     db.run(`INSERT INTO branches (code,name_ar,name_en,kind,city,phone,address,is_active) VALUES (?,?,?,?,?,?,?,1)`,
-      [b[0], b[1], b[2], b[3], b[4], +967 77 510 00' + i, b[1]]),
+      [b[0], b[1], b[2], b[3], b[4], '+967 77 510 00' + i, b[1]]),
   );
   const warehouses = [
     ['WH-MAIN', 'المستودع الرئيسي', 'Main Warehouse', 'main', 'صنعاء'],
