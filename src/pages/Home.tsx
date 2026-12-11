@@ -19,6 +19,21 @@ const ICONS: Record<string, any> = {
   database: Package, wrench: ToolIcon, phone: Smartphone, package: Package,
 };
 
+
+const CAT_IMAGES: Record<string, string> = {
+  smartphones: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80',
+  'feature-phones': 'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&w=900&q=80',
+  tablets: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=80',
+  watches: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
+  audio: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
+  chargers: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80',
+  cases: 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=900&q=80',
+  screens: 'https://images.unsplash.com/photo-1512054502232-10a0a035d672?auto=format&fit=crop&w=900&q=80',
+  batteries: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&q=80',
+  storage: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=80',
+  tools: 'https://images.unsplash.com/photo-1597762470488-3877b1f538c6?auto=format&fit=crop&w=900&q=80',
+};
+const DEFAULT_CAT_IMAGE = 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=900&q=80';
 export default function Home() {
   const { t, lang, isRTL } = useI18n();
   const Arrow = isRTL ? ChevronLeft : ChevronRight;
@@ -160,13 +175,21 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {cats.map((c) => {
             const Icon = ICONS[c.icon] ?? Package;
+            const img = CAT_IMAGES[c.slug] || DEFAULT_CAT_IMAGE;
             return (
-              <Link key={c.id} to={`/products?cat=${c.slug}`} className="surface card-hover group p-5 text-center">
-                <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 text-brand-600 transition group-hover:scale-110 group-hover:bg-brand-500 group-hover:text-white dark:text-brand-400">
-                  <Icon size={22} />
+              <Link key={c.id} to={`/products?cat=${c.slug}`} className="surface card-hover group overflow-hidden text-center">
+                <div className="relative h-28 overflow-hidden">
+                  <img src={img} alt={lang === 'ar' ? c.name_ar : c.name_en} loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
+                  <div className="absolute bottom-2 start-1/2 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-xl bg-white/90 text-brand-600 shadow-sm rtl:translate-x-1/2">
+                    <Icon size={18} />
+                  </div>
                 </div>
-                <p className="text-sm font-bold leading-tight">{lang === 'ar' ? c.name_ar : c.name_en}</p>
-                <p className="mt-1 text-[11px] text-ink-400">{c.n} {lang === 'ar' ? 'صنف' : 'items'}</p>
+                <div className="p-3">
+                  <p className="text-sm font-bold leading-tight">{lang === 'ar' ? c.name_ar : c.name_en}</p>
+                  <p className="mt-1 text-[11px] text-ink-400">{c.n} {lang === 'ar' ? 'صنف' : 'items'}</p>
+                </div>
               </Link>
             );
           })}
