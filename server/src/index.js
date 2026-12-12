@@ -23,8 +23,12 @@ import { router as repairsRouter } from "./routes/repairs.js";
 import { router as accountingRouter } from "./routes/accounting.js";
 import { router as adminRouter } from "./routes/admin.js";
 
-if (isProd && JWT_SECRET.startsWith("dev-only")) {
-  console.error("FATAL: JWT_SECRET must be set to a long random value in production.");
+const WEAK_SECRET = /^(dev-only|change[-_]?me|your[-_]?|placeholder|secret)/i;
+if (isProd && (JWT_SECRET.length < 32 || WEAK_SECRET.test(JWT_SECRET))) {
+  console.error(
+    "FATAL: JWT_SECRET must be a random value of at least 32 characters in production. " +
+      "Generate one with: node -e \"console.log(require('crypto').randomBytes(48).toString('hex'))\"",
+  );
   process.exit(1);
 }
 

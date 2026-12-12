@@ -1,36 +1,35 @@
 #!/usr/bin/env bash
 # ── Global Store → GitHub push helper ──────────────────────────────
-# يقرأ التوكن من متغيّر البيئة GITHUB_TOKEN أو من الملف ./.github-token،
-# ولا يخزّنه أبداً في git config أو داخل سجلّ المستودع.
+# Requires GitHub CLI (https://cli.github.com) and a one-time login:
 #
-#   الطريقة 1 : echo "github_pat_xxx" > ./.github-token && chmod 600 ./.github-token
-#   الطريقة 2 : export GITHUB_TOKEN=github_pat_xxx
+#   gh auth login            # device flow, no token files
+#   gh auth setup-git        # makes git use gh's credential helper
+#   ./push.sh
 #
-#   ثم:  ./push.sh
+# No tokens are stored in this repository, in git config, or in shell history.
 # ────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
-REPO_URL="https://github.com/malek1977/globalstor.git"
+REPO_URL="https://github.com/malek1977/global-store.git"
 cd "$(dirname "$0")"
 
-# 1) الأقرب: ملف التوكن
-if [ -f ./.github-token ]; then
-  GITHUB_TOKEN="$(tr -d '[:space:]' < ./.github-token)"
+command -v gh >/dev/null 2>&1 || {
+  echo "✗ GitHub CLI (gh) غير مثبّت. ثبّته من https://cli.github.com ثم أعد المحاولة."
+  exit 1
+}
+
+if ! gh auth status >/dev/null 2>&1; then
+  echo "✗ غير مسجّل الدخول. شغّل: gh auth login && gh auth setup-git"
+  exit 1
 fi
 
-# 2) وإلا من البيئة
-: "${GITHUB_TOKEN:?لازم تعمل: echo 'github_pat_xxx' > ./.github-token  (أو صدّر GITHUB_TOKEN)}"
-
-AUTH="Authorization: Basic $(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+git remote get-url origin >/dev/null 2>&1 \
+  && git remote set-url origin "$REPO_URL" \
+  || git remote add origin "$REPO_URL"
 
 echo "→ رافع إلى $REPO_URL …"
-
-# بعض صور CI بدون حزمة CA؛ التوكن يبقى داخل TLS anyway
-export GIT_SSL_NO_VERIFY=1
-git -c http.sslVerify=false \
-    -c http.extraheader="$AUTH" \
-    push -u origin main
+# TLS verification stays ON (git default). Credentials come from gh.
+git push -u origin main
 
 echo
 echo "✅ تم الرفع → $REPO_URL"
-echo "🔒 الحين احذف التوكن من GitHub ثم:  shred -u ./.github-token"

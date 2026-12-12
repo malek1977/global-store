@@ -117,3 +117,11 @@ This project is governed by the repository constitution. Read before making chan
 - Back up the SQLite data volume/file.
 - Review/demo-disable local demo credentials (`VITE_DEMO_MODE=false`) for production builds.
 - Run `npm audit` and evaluate dependency upgrades in your release process.
+
+## Security
+
+Report vulnerabilities privately — see [SECURITY.md](SECURITY.md). Never open a public issue for a security problem.
+
+## License
+
+Proprietary — all rights reserved. See [LICENSE](LICENSE).

@@ -29,7 +29,6 @@ server/data/
 # Logs
 logs/
 *.log
-npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
@@ -39,6 +38,11 @@ pnpm-debug.log*
 .vite/
 coverage/
 *.tsbuildinfo
+
+# Deployment tooling state (may contain environment variables)
+.vercel/
+.netlify/
+.wrangler/
 
 # Editors / OS
 .vscode/*
