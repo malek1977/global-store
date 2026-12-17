@@ -1,5 +1,5 @@
-﻿# Root Dockerfile - builds frontend and runs API serving the SPA
-FROM node:20-alpine AS frontend-build
+# Root Dockerfile - builds frontend and runs API serving the SPA
+FROM node:25-alpine AS frontend-build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -10,13 +10,13 @@ ARG VITE_DEMO_MODE=false
 ENV VITE_DEMO_MODE=$VITE_DEMO_MODE
 RUN npm run build
 
-FROM node:20-alpine AS server-deps
+FROM node:25-alpine AS server-deps
 WORKDIR /app/server
 RUN apk add --no-cache python3 make g++
 COPY server/package*.json ./
 RUN npm ci --omit=dev
 
-FROM node:20-alpine
+FROM node:25-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 RUN addgroup -S app && adduser -S app -G app
